@@ -7,10 +7,6 @@ if TYPE_CHECKING:
 
 
 class Element(Protocol):
+    """Knows nothing about the operations: a new visitor never changes this interface."""
+
     def accept(self, visitor: Visitor) -> None: ...
-
-    @property
-    def is_fed(self) -> bool: ...
-
-    @property
-    def is_health_checked(self) -> bool: ...

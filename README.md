@@ -781,7 +781,7 @@ The Visitor pattern is often used when you want to perform operations on various
 
 #### Visitor client code example
 
-Python has no method overloading, so each visit method is named after its element type.
+Lion and elephant have different interfaces (`eat_meat`/`check_teeth` vs. `eat_hay`/`check_trunk`), so a plain polymorphic method would not do: the visitor picks the right call per element type. The `Element` interface only has `accept` – adding a visitor never changes it. Python has no method overloading, so each visit method is named after its element type.
 
 ```python
 zoo = ObjectStructure()

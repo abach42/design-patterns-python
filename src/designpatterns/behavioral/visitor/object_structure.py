@@ -12,7 +12,3 @@ class ObjectStructure:
     def visit_animals(self, visitor: Visitor) -> None:
         for animal in self._animals:
             animal.accept(visitor)
-
-    @property
-    def animals(self) -> list[Element]:
-        return self._animals

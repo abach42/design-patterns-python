@@ -3,23 +3,25 @@ from .visitor import Visitor
 
 
 class LionElement(Element):
+    """Its interface differs from the elephant's: that is why the visitor needs double dispatch."""
+
     def __init__(self) -> None:
-        self._fed = False
-        self._health_checked = False
+        self._meat_eaten_kg = 0.0
+        self._teeth_checked = False
 
     def accept(self, visitor: Visitor) -> None:
         visitor.visit_lion(self)
 
-    @property
-    def is_fed(self) -> bool:
-        return self._fed
-
-    def feed_lion(self) -> None:
-        self._fed = True
+    def eat_meat(self, kg: float) -> None:
+        self._meat_eaten_kg += kg
 
     @property
-    def is_health_checked(self) -> bool:
-        return self._health_checked
+    def meat_eaten_kg(self) -> float:
+        return self._meat_eaten_kg
 
-    def care_lion(self) -> None:
-        self._health_checked = True
+    def check_teeth(self) -> None:
+        self._teeth_checked = True
+
+    @property
+    def teeth_checked(self) -> bool:
+        return self._teeth_checked
