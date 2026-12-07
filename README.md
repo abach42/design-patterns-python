@@ -56,21 +56,23 @@ And here's how you would use the Singleton class:
 singleton = Singleton()
 ```
 
-The lazy variant above is not thread-safe. In multi-threaded code, guard the creation with a `threading.Lock`:
+Two pitfalls:
+
+* **`__init__` runs on every call.** `Singleton()` calls `__init__` again even when `__new__` returns the existing instance – an `__init__` that sets up state resets it each time. Set up the state once, in `__new__`.
+* **The lazy variant is not thread-safe.** Two threads can create two instances. Guard the creation with a `threading.Lock` and check again inside the lock.
+
+The example in the source code handles both:
+
+:bulb: [Singleton Python source code](src/designpatterns/creational/singleton)
+
+:pill: [Singleton pytest test](tests/creational/singleton/test_singleton.py)
 
 ```python
-import threading
-
-class Singleton:
-    _instance: "Singleton | None" = None
-    _lock = threading.Lock()
-
-    def __new__(cls) -> "Singleton":
-        with cls._lock:
-            if cls._instance is None:
-                cls._instance = super().__new__(cls)
-        return cls._instance
+Singleton().set("language", "de")
+Singleton().get("language")  # "de" - the same instance, the state survives
 ```
+
+The tests have to reset the instance before each test – global state leaks from one test into the next.
 
 While the Singleton pattern can be useful in certain situations, it's also often considered an "anti-pattern" due to drawbacks like hidden dependencies, concurrency issues and testing challenges.
 
