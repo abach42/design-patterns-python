@@ -409,15 +409,56 @@ Behavioral patterns describe how objects communicate and how responsibilities ar
 
 :pencil2: The Chain of Responsibility pattern is a design pattern where a request is passed through a chain of handlers. Each handler decides either to process the request or pass it to the next handler in the chain. It promotes loose coupling between the sender and receiver of a request and is commonly used in scenarios like event handling or middleware processing in web applications.
 
-**Use when:** a request runs through configurable processing steps (filters, middleware, validation).
+**Use when:** the sender should not know which of several handlers will take care of a request (approvals, escalation, event handling).
 
 **Avoid when:** the order is fixed and short – plain function calls are easier to follow.
 
-:bulb: [Chain of Responsibility Python source code](src/designpatterns/behavioral/chain/context/)
+:bulb: [Chain of Responsibility Python source code](src/designpatterns/behavioral/chain/approval/)
 
-:pill: [Chain of Responsibility pytest test](tests/behavioral/chain/context/test_context_chain.py)
+:pill: [Chain of Responsibility pytest test](tests/behavioral/chain/approval/test_approval_chain.py)
 
 #### Chain of Responsibility client code example
+
+Each approver approves a purchase up to its limit and passes larger purchases on. The first approver that can handle the request ends the chain; if nobody can, `NotApprovedError` is raised.
+
+```python
+team_lead = TeamLead()
+team_lead.set_next(DepartmentHead()).set_next(Board())
+
+team_lead.approve(Purchase("laptop", Decimal(800)))      # "Team lead"
+team_lead.approve(Purchase("car", Decimal(50_000)))      # "Board"
+```
+
+#### Pipeline variants
+
+The following variants look like a chain, but every handler processes the request and passes it on – nobody decides to stop. That is a pipeline (pipes and filters), a close relative of the Chain of Responsibility, often used for middleware.
+
+#### Variant 1: Simple pipeline
+
+This example works without a data context: every handler does its work and calls the next one.
+
+:bulb: [Simple pipeline Python source code](src/designpatterns/behavioral/chain/simple/)
+
+:pill: [Simple pipeline pytest test](tests/behavioral/chain/simple/test_simple_chain.py)
+
+##### Client code example
+
+```python
+first_handler = FirstHandler()
+second_handler = SecondHandler()
+first_handler.set_next(second_handler)
+first_handler.handle()
+```
+
+#### Variant 2: Pipeline on a shared data context
+
+All handlers work on the same list: each one changes it in place and calls the next handler.
+
+:bulb: [Shared context pipeline Python source code](src/designpatterns/behavioral/chain/context/)
+
+:pill: [Shared context pipeline pytest test](tests/behavioral/chain/context/test_context_chain.py)
+
+##### Client code example
 
 ```python
 members = [Member("John", 50), Member("Doe", 62), Member("Marilyn", 32)]
@@ -430,30 +471,13 @@ AbstractHandler.initialize_chain(
 members  # [Member("John", 50), Member("Doe", 62)]
 ```
 
-#### Variant 1: Simple Chain of Responsibility
-
-This example works without a data context, and handlers do not decide whether to process or pass the request.
-
-:bulb: [Simple Chain of Responsibility Python source code](src/designpatterns/behavioral/chain/simple/)
-
-:pill: [Simple Chain of Responsibility pytest test](tests/behavioral/chain/simple/test_simple_chain.py)
-
-##### Client code example
-
-```python
-first_handler = FirstHandler()
-second_handler = SecondHandler()
-first_handler.set_next(second_handler)
-first_handler.handle()
-```
-
-#### Variant 2: Chain of Responsibility with delegated handling
+#### Variant 3: Pipeline with delegated handling
 
 Here the data is passed through the process. Handlers don't care about calling the next handler or building the chain; the `Chain` steers the handling from outside. Each handler returns a new list, so the input stays unchanged.
 
-:bulb: [Delegating Chain of Responsibility Python source code](src/designpatterns/behavioral/chain/delegation/)
+:bulb: [Delegating pipeline Python source code](src/designpatterns/behavioral/chain/delegation/)
 
-:pill: [Delegating Chain of Responsibility pytest test](tests/behavioral/chain/delegation/test_delegation_chain.py)
+:pill: [Delegating pipeline pytest test](tests/behavioral/chain/delegation/test_delegation_chain.py)
 
 ##### Client code example
 
