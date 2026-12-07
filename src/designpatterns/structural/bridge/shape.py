@@ -4,10 +4,10 @@ from .renderer import Renderer
 
 
 # "Abstraction"
-class Shape(ABC):
-    # dependency on Renderer makes the bridge
-    def __init__(self, renderer: Renderer) -> None:
-        self.renderer = renderer
+class Shape[R](ABC):
+    # dependency on Renderer makes the bridge; draw() returns what the renderer produces
+    def __init__(self, renderer: Renderer[R]) -> None:
+        self._renderer = renderer
 
     @abstractmethod
-    def draw(self) -> object: ...
+    def draw(self) -> R: ...

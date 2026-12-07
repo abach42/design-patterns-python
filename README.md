@@ -221,25 +221,21 @@ Implementor defines the interface for implementation classes. Concrete Implement
 #### Bridge client code example
 
 ```python
-renderer2d = Renderer2D()
-circle = Circle(renderer2d, 5.0, Point(10, 10))
-
+circle = CircleShape(Renderer2D(), 5.0, Point(10, 10))
 result = circle.draw()  # an Ellipse
 ```
 
 ```python
-renderer3d = Renderer3D()
-circle = Circle(renderer3d, 5.0, Point(10, 10))
-
+circle = CircleShape(Renderer3D(), 5.0, Point(10, 10))
 result = circle.draw()  # a Circle3D
 ```
 
 ```python
-renderer3d = Renderer3D()
-rectangle = Rectangle(renderer3d, 10.0, 5.0, Point(0, 0))
-
+rectangle = RectangleShape(Renderer3D(), 10.0, 5.0, Point(0, 0))
 result = rectangle.draw()  # a Rectangle3D
 ```
+
+`Renderer` and `Shape` are generic in what the renderer produces, so `draw()` is typed: a shape with a `Renderer3D` returns a `Shape3D`, not just an `object`.
 
 ### Composite Pattern in Python
 

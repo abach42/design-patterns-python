@@ -1,13 +1,10 @@
-from designpatterns.geometry import Point
+from designpatterns.geometry import Circle3D, Point, Point3D, Rectangle3D, Shape3D
 
-from .geom.circle_3d import Circle3D
-from .geom.point_3d import Point3D
-from .geom.rectangle_3d import Rectangle3D
 from .renderer import Renderer
 
 
 # "Concrete Implementor"
-class Renderer3D(Renderer):
+class Renderer3D(Renderer[Shape3D]):
     def render_circle(self, radius: float, center: Point) -> Circle3D:
         # assume z = 0 for simplicity
         return Circle3D(Point3D(center.x, center.y, 0), radius)

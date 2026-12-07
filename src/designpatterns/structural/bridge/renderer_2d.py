@@ -1,10 +1,10 @@
-from designpatterns.geometry import Ellipse, Point, Rectangle
+from designpatterns.geometry import Ellipse, Point, Rectangle, Shape2D
 
 from .renderer import Renderer
 
 
 # "Concrete Implementor"
-class Renderer2D(Renderer):
+class Renderer2D(Renderer[Shape2D]):
     def render_circle(self, radius: float, center: Point) -> Ellipse:
         return Ellipse(
             center.x - radius,  # x-coordinate of the top-left corner

@@ -25,4 +25,27 @@ class Rectangle:
     height: float
 
 
-Shape = Ellipse | Rectangle
+Shape2D = Ellipse | Rectangle
+
+
+@dataclass(frozen=True)
+class Point3D:
+    x: float
+    y: float
+    z: float
+
+
+@dataclass(frozen=True)
+class Circle3D:
+    center: Point3D
+    radius: float
+
+
+@dataclass(frozen=True)
+class Rectangle3D:
+    top_left: Point3D
+    width: float
+    height: float
+
+
+Shape3D = Circle3D | Rectangle3D
