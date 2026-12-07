@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from .handable import Handable
+    from .handler import Handler
 
 
 @dataclass(frozen=True)
@@ -13,21 +13,18 @@ class Member:
     age: int
 
 
-class MemberList(list[Member]):
-    pass
-
-
 class Chain:
+    """Owns the order of the handlers; the handlers know nothing about each other."""
 
     def __init__(self) -> None:
-        self._handlers: list[Handable] = []
+        self._handlers: list[Handler] = []
 
-    def add(self, handler: Handable) -> Chain:
+    def add(self, handler: Handler) -> Chain:
         self._handlers.append(handler)
         return self
 
-    def process(self, member_list: MemberList) -> MemberList:
+    def process(self, members: list[Member]) -> list[Member]:
         for handler in self._handlers:
-            member_list = handler.handle(member_list)
+            members = handler.handle(members)
 
-        return member_list
+        return members

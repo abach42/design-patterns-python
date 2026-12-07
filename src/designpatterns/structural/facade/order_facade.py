@@ -4,7 +4,6 @@ from .shipping_service import ShippingService
 
 
 class OrderFacade:
-
     def __init__(self) -> None:
         self.payment_processor = PaymentProcessor()
         self.inventory_manager = InventoryManager()

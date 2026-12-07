@@ -1,9 +1,10 @@
 from .file_system_component import FileSystemComponent
 
+INDENT = "  "
+
 
 # Composite
 class Folder(FileSystemComponent):
-
     def __init__(self, name: str) -> None:
         self.name = name
         self.components: list[FileSystemComponent] = []
@@ -14,8 +15,11 @@ class Folder(FileSystemComponent):
     def remove_component(self, component: FileSystemComponent) -> None:
         self.components.remove(component)
 
+    def get_size(self) -> int:
+        return sum(component.get_size() for component in self.components)
+
     def show_details(self) -> str:
-        details = f"Folder: {self.name}\n"
+        lines = [f"Folder: {self.name}"]
         for component in self.components:
-            details += "  " + component.show_details() + "\n"
-        return details
+            lines.extend(INDENT + line for line in component.show_details().splitlines())
+        return "\n".join(lines)

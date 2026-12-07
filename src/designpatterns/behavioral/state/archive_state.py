@@ -2,19 +2,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from .state import State
+from .state import InvalidTransitionError, State
 
 if TYPE_CHECKING:
     from .document import Document
 
 
 class ArchiveState(State):
-
     def publish(self, context: Document) -> None:
-        raise RuntimeError("Archived documents cannot be published again.")
+        raise InvalidTransitionError("An archived document cannot be published again")
 
     def archive(self, context: Document) -> None:
-        raise RuntimeError("Document already is archived.")
+        raise InvalidTransitionError("The document is already archived")
 
     @property
     def name(self) -> str:

@@ -1,6 +1,7 @@
-from designpatterns.structural.flyweight.concrete_flyweight import ConcreteFlyweight  # noqa: F401
 from designpatterns.structural.flyweight.flyweight_factory import FlyweightFactory
-from designpatterns.structural.flyweight.unshared_concrete_flyweight import UnsharedConcreteFlyweight
+from designpatterns.structural.flyweight.unshared_concrete_flyweight import (
+    UnsharedConcreteFlyweight,
+)
 
 
 def test_shared_flyweights() -> None:

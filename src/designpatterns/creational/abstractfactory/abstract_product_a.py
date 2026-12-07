@@ -2,7 +2,6 @@ from abc import ABC
 
 
 class AbstractProductA(ABC):
-
     name: str
 
     def __str__(self) -> str:

@@ -21,13 +21,13 @@ class PersonReceiver:
         self._require_existing(person.id)
         self._persons[person.id] = person
 
-    def delete_person(self, id: int) -> None:
-        self._require_existing(id)
-        del self._persons[id]
+    def delete_person(self, person_id: int) -> None:
+        self._require_existing(person_id)
+        del self._persons[person_id]
 
     def get_persons(self) -> list[Person]:
         return list(self._persons.values())
 
-    def _require_existing(self, id: int) -> None:
-        if id not in self._persons:
-            raise LookupError(f"No person with Id {id}")
+    def _require_existing(self, person_id: int) -> None:
+        if person_id not in self._persons:
+            raise LookupError(f"No person with Id {person_id}")

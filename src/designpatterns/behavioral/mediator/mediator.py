@@ -7,7 +7,6 @@ if TYPE_CHECKING:
 
 
 class Mediator:
-
     def __init__(self) -> None:
         self._colleagues: list[Colleague] = []
 
@@ -15,6 +14,6 @@ class Mediator:
         self._colleagues.append(colleague)
 
     def send_message(self, message: str, colleague: Colleague) -> None:
-        for col in self._colleagues:
-            if col is not colleague:
-                col.receive(message)
+        for other in self._colleagues:
+            if other is not colleague:
+                other.receive(message)

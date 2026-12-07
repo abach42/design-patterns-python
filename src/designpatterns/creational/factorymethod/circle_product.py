@@ -4,7 +4,6 @@ from .product import Product
 
 
 class CircleProduct(Product):
-
     def __init__(self, center: Point, radius: int) -> None:
         self.center = center
         self.radius = radius

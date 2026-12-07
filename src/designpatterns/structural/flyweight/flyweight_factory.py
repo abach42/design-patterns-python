@@ -3,7 +3,6 @@ from .flyweight import Flyweight
 
 
 class FlyweightFactory:
-
     def __init__(self) -> None:
         self._pool: dict[str, Flyweight] = {}
 

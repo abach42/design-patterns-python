@@ -1,8 +1,4 @@
-"""Small geometry value objects.
-
-Stand-in for the java.awt / java.awt.geom classes the Java cheat sheet
-uses (Point, Point2D, Ellipse2D, Rectangle, Rectangle2D).
-"""
+"""Small immutable geometry value objects shared by several examples."""
 
 from dataclasses import dataclass
 

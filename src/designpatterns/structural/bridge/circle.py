@@ -6,7 +6,6 @@ from .shape import Shape
 
 # "Refined Abstraction"
 class Circle(Shape):
-
     def __init__(self, renderer: Renderer, radius: float, center: Point) -> None:
         super().__init__(renderer)
         self.radius = radius

@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from enum import StrEnum
+from typing import Self
 
 
 class CoolerType(StrEnum):
@@ -8,23 +9,25 @@ class CoolerType(StrEnum):
 
 
 class Builder(ABC):
+    """Collects the parts step by step; each concrete builder decides how to assemble them."""
 
-    cpu: str = ""
-    ram_size: int = 0
-    hard_disk_size: int = 0
-    cooler: CoolerType | None = None
+    def __init__(self) -> None:
+        self.cpu = ""
+        self.ram_size = 0
+        self.hard_disk_size = 0
+        self.cooler: CoolerType | None = None
 
-    @abstractmethod
-    def add_cooler(self) -> "Builder": ...
-
-    def set_cpu(self, cpu: str) -> "Builder":
+    def set_cpu(self, cpu: str) -> Self:
         self.cpu = cpu
         return self
 
-    def set_ram_size(self, ram_size: int) -> "Builder":
+    def set_ram_size(self, ram_size: int) -> Self:
         self.ram_size = ram_size
         return self
 
-    def set_hard_disk_size(self, hard_disk_size: int) -> "Builder":
+    def set_hard_disk_size(self, hard_disk_size: int) -> Self:
         self.hard_disk_size = hard_disk_size
         return self
+
+    @abstractmethod
+    def add_cooler(self) -> Self: ...

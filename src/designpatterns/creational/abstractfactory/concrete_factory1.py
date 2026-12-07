@@ -6,7 +6,6 @@ from .concrete_product_b1 import ConcreteProductB1
 
 
 class ConcreteFactory1(AbstractFactory):
-
     def create_product_a(self) -> AbstractProductA:
         return ConcreteProductA1()
 

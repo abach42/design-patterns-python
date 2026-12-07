@@ -8,7 +8,6 @@ if TYPE_CHECKING:
 
 
 class Colleague(ABC):
-
     def __init__(self, mediator: Mediator) -> None:
         self.mediator = mediator
         self.last_received_message: str | None = None

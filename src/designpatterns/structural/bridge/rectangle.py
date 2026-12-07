@@ -6,7 +6,6 @@ from .shape import Shape
 
 # "Refined Abstraction"
 class Rectangle(Shape):
-
     def __init__(self, renderer: Renderer, width: float, height: float, top_left: Point) -> None:
         super().__init__(renderer)
         self.width = width

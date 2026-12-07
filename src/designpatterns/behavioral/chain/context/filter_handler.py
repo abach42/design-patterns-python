@@ -1,18 +1,13 @@
-from .abstract_handler import AbstractHandler, MemberList
+from .abstract_handler import AbstractHandler, Member
 
 
 class FilterHandler(AbstractHandler):
-
-    def __init__(self, data: MemberList, min_age: int = 40) -> None:
-        super().__init__(data)
+    def __init__(self, members: list[Member], min_age: int = 40) -> None:
+        super().__init__(members)
         self.min_age = min_age
 
     def handle(self) -> None:
-        if not self.data:
-            self.handle_next()
-            return
-
-        # removes the members younger than min_age
-        self.data[:] = [member for member in self.data if member.age >= self.min_age]
+        # the members are the shared context: filter in place, so the next handler sees it
+        self.members[:] = [member for member in self.members if member.age >= self.min_age]
 
         self.handle_next()

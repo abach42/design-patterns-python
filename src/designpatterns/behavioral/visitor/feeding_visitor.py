@@ -4,7 +4,6 @@ from .visitor import Visitor
 
 
 class FeedingVisitor(Visitor):
-
     def visit_lion(self, lion: LionElement) -> None:
         lion.feed_lion()
 

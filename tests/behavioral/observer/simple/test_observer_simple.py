@@ -6,7 +6,9 @@ from designpatterns.behavioral.observer.simple.calculate_distance_observer impor
 from designpatterns.behavioral.observer.simple.calculate_duration_observer import (
     CalculateDurationObserver,
 )
-from designpatterns.behavioral.observer.simple.concrete_routing_subject import ConcreteRoutingSubject
+from designpatterns.behavioral.observer.simple.concrete_routing_subject import (
+    ConcreteRoutingSubject,
+)
 from designpatterns.behavioral.observer.simple.route_entity import RouteEntity
 from designpatterns.geometry import Point
 
@@ -19,8 +21,8 @@ def test_observers_listen_and_change_routing_information() -> None:
     route = RouteEntity("way home", Point(0, 0), Point(20, 20))
     subject.set_state_entity(route)
 
-    assert route.distance == pytest.approx(28.284271, abs=0.000001)
-    assert route.duration == pytest.approx(5.656854, abs=0.000001)
+    assert route.distance == pytest.approx(28.284271)
+    assert route.duration == pytest.approx(5.656854)
 
 
 def test_observer_order_does_not_matter() -> None:
@@ -31,11 +33,11 @@ def test_observer_order_does_not_matter() -> None:
     route = RouteEntity("way home", Point(0, 0), Point(20, 20))
     subject.set_state_entity(route)
 
-    assert route.distance == pytest.approx(28.284271, abs=0.000001)
-    assert route.duration == pytest.approx(5.656854, abs=0.000001)
+    assert route.distance == pytest.approx(28.284271)
+    assert route.duration == pytest.approx(5.656854)
 
 
-def test_observers_listen_and_change_partly() -> None:
+def test_detached_observer_is_not_notified() -> None:
     subject = ConcreteRoutingSubject()
     CalculateDistanceObserver(subject)
     duration_observer = CalculateDurationObserver(subject)
@@ -44,5 +46,5 @@ def test_observers_listen_and_change_partly() -> None:
     route = RouteEntity("way home", Point(0, 0), Point(20, 20))
     subject.set_state_entity(route)
 
-    assert route.distance == pytest.approx(28.284271, abs=0.000001)
+    assert route.distance == pytest.approx(28.284271)
     assert route.duration == 0.0

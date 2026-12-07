@@ -4,7 +4,6 @@ from .visitor import Visitor
 
 
 class VeterinarianVisitor(Visitor):
-
     def visit_lion(self, lion: LionElement) -> None:
         lion.care_lion()
 

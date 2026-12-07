@@ -39,9 +39,7 @@ def test_tower_builder_basic_computer(director: Director) -> None:
     director.construct_basic_computer(tower_builder)
     tower_product = tower_builder.build()
 
-    expected_product = (
-        "TowerProduct[cpu=Intel Core i3,ram_size=16,hard_disk_size=500,cooler=LARGE]"
-    )
+    expected_product = "TowerProduct[cpu=Intel Core i3,ram_size=16,hard_disk_size=500,cooler=LARGE]"
 
     assert str(tower_product) == expected_product
 

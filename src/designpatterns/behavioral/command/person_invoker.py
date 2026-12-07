@@ -4,7 +4,6 @@ from .command import Command
 
 
 class PersonInvoker:
-
     def __init__(self) -> None:
         self._commands: deque[Command] = deque()
 
@@ -14,6 +13,3 @@ class PersonInvoker:
     def run_commands(self) -> None:
         while self._commands:
             self._commands.popleft().execute()
-
-    # todo implement undo of command
-    # todo log errors

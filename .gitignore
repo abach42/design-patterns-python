@@ -19,3 +19,7 @@ htmlcov/
 # IDE
 .idea/
 .vscode/
+
+# Linter / type checker caches
+.mypy_cache/
+.ruff_cache/

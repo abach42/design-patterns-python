@@ -2,8 +2,8 @@ import pytest
 
 from designpatterns.geometry import Ellipse, Point
 from designpatterns.structural.bridge.circle import Circle
-from designpatterns.structural.bridge.geom.circle_3d_helper import Circle3DHelper
-from designpatterns.structural.bridge.geom.rectangle_3d_helper import Rectangle3DHelper
+from designpatterns.structural.bridge.geom.circle_3d import Circle3D
+from designpatterns.structural.bridge.geom.rectangle_3d import Rectangle3D
 from designpatterns.structural.bridge.rectangle import Rectangle
 from designpatterns.structural.bridge.renderer_2d import Renderer2D
 from designpatterns.structural.bridge.renderer_3d import Renderer3D
@@ -29,7 +29,7 @@ def test_rectangle_with_3d_renderer() -> None:
 
     result = rectangle.draw()
 
-    assert isinstance(result, Rectangle3DHelper)
+    assert isinstance(result, Rectangle3D)
     assert result.width == 10.0
     assert result.height == 5.0
     assert result.top_left.x == 0.0
@@ -43,7 +43,7 @@ def test_circle_with_3d_renderer() -> None:
 
     result = circle.draw()
 
-    assert isinstance(result, Circle3DHelper)
+    assert isinstance(result, Circle3D)
     assert result.radius == pytest.approx(7.5, abs=0.01)
     assert result.center.x == pytest.approx(5.0, abs=0.01)
     assert result.center.y == pytest.approx(5.0, abs=0.01)

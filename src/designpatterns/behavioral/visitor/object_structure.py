@@ -3,7 +3,6 @@ from .visitor import Visitor
 
 
 class ObjectStructure:
-
     def __init__(self) -> None:
         self._animals: list[Element] = []
 

@@ -1,19 +1,19 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Protocol
-
-from .property_change_event import PropertyChangeListener
+from typing import TYPE_CHECKING, Final, Protocol
 
 if TYPE_CHECKING:
+    from .property_change_event import PropertyChangeListener
     from .route_entity import RouteEntity
+
+STATE_ENTITY: Final = "state_entity"
 
 
 class Subject(Protocol):
+    def set_state_entity(self, entity: RouteEntity) -> None: ...
 
-    def set_route_entity(self, route_entity: RouteEntity) -> None: ...
+    def get_state_entity(self) -> RouteEntity | None: ...
 
-    def get_route_entity(self) -> RouteEntity | None: ...
+    def attach_observer(self, listener: PropertyChangeListener[RouteEntity]) -> None: ...
 
-    def attach_observer(self, listener: PropertyChangeListener) -> None: ...
-
-    def detach_observer(self, listener: PropertyChangeListener) -> None: ...
+    def detach_observer(self, listener: PropertyChangeListener[RouteEntity]) -> None: ...

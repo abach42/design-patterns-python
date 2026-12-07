@@ -1,15 +1,12 @@
 from dataclasses import dataclass
-from typing import Protocol, TypeVar
-
-T = TypeVar("T")
+from typing import Protocol
 
 
 @dataclass(frozen=True)
 class Record:
-    id: int | None
-    name: str | None
+    id: int
+    name: str
 
 
-class Target(Protocol[T]):
-
+class Target[T](Protocol):
     def fetch_data(self) -> T: ...

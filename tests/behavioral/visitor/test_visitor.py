@@ -19,11 +19,11 @@ def test_feed_animals(zoo: ObjectStructure) -> None:
     zoo.visit_animals(FeedingVisitor())
 
     for animal in zoo.animals:
-        assert animal.fed_up
+        assert animal.is_fed
 
 
 def test_care_animals(zoo: ObjectStructure) -> None:
     zoo.visit_animals(VeterinarianVisitor())
 
     for animal in zoo.animals:
-        assert animal.health_checked
+        assert animal.is_health_checked

@@ -1,9 +1,8 @@
-from abc import ABC
-
 from .component import Component
 
 
-class Decorator(ABC, Component):
+class Decorator(Component):
+    """Wraps a component and has the same interface, so decorators can be stacked."""
 
     def __init__(self, component: Component) -> None:
-        self.component = component
+        self._component = component

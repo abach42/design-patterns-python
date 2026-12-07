@@ -6,5 +6,4 @@ from .product import Product
 
 
 class Creator(Protocol):
-
     def create_product(self, position: Point) -> Product: ...

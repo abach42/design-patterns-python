@@ -4,7 +4,6 @@ from collections.abc import Iterator
 
 
 class ConcreteIterator[T](Iterator[T]):
-
     def __init__(self, items: list[T]) -> None:
         self._items = items
         self._position = 0

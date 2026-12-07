@@ -1,32 +1,25 @@
 from __future__ import annotations
 
-from abc import ABC
-from collections.abc import Callable
-from typing import TYPE_CHECKING, TypeVar
+from abc import ABC, abstractmethod
+from typing import TYPE_CHECKING
 
 from .property_change_event import PropertyChangeEvent, PropertyChangeListener
-from .route_entity import RouteEntity
+from .subject import STATE_ENTITY
 
 if TYPE_CHECKING:
+    from .route_entity import RouteEntity
     from .subject import Subject
 
-O = TypeVar("O", bound="AbstractObserver")
 
-
-class AbstractObserver(ABC, PropertyChangeListener):
+class AbstractObserver(PropertyChangeListener["RouteEntity"], ABC):
+    """Registers itself with the subject and reacts only to changes of the route entity."""
 
     def __init__(self, subject: Subject) -> None:
-        self.subject = subject
-        self.entity = subject.get_route_entity()
-        self.visitor: Callable[[RouteEntity], None]
-
-    @classmethod
-    def create_and_attach(cls, observer: O) -> O:
-        observer.subject.attach_observer(observer)
-        return observer
+        subject.attach_observer(self)
 
     def property_change(self, event: PropertyChangeEvent[RouteEntity]) -> None:
-        subject_name = type(self.subject).__name__
+        if event.property_name == STATE_ENTITY:
+            self.on_entity_change(event.new_value)
 
-        if subject_name == event.property_name:
-            self.visitor(event.new_value)
+    @abstractmethod
+    def on_entity_change(self, entity: RouteEntity) -> None: ...

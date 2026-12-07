@@ -3,7 +3,6 @@ from .state import State
 
 
 class Document:
-
     def __init__(self) -> None:
         self.state: State = DraftState()
 

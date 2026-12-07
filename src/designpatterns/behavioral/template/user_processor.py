@@ -3,7 +3,6 @@ from .user_data import UserData
 
 
 class UserProcessor(DataProcessor[UserData]):
-
     def fetch_data(self) -> list[UserData]:
         # simulates reading users from a database
         return [UserData("John"), UserData("Alice")]

@@ -2,7 +2,6 @@ from .memento import Memento
 
 
 class Caretaker:
-
     def __init__(self) -> None:
         self._mementos: list[Memento] = []
 

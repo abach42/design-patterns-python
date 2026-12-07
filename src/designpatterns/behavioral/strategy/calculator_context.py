@@ -2,11 +2,10 @@ from .strategy import Strategy
 
 
 class CalculatorContext:
+    def __init__(self, strategy: Strategy) -> None:
+        self._strategy = strategy
 
-    def __init__(self) -> None:
-        self._strategy: Strategy | None = None
-
-    def set_behavior(self, strategy: Strategy) -> None:
+    def set_strategy(self, strategy: Strategy) -> None:
         self._strategy = strategy
 
     def calculate(self, first_operand: int, second_operand: int) -> int:

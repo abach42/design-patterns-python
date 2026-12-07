@@ -6,6 +6,7 @@ from .square_product import SquareProduct
 
 
 class SquareCreator(Creator):
+    SIDE = 50
 
     def create_product(self, position: Point) -> Product:
-        return SquareProduct(position, 50)
+        return SquareProduct(position, self.SIDE)

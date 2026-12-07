@@ -25,7 +25,9 @@ def test_create_command(invoker: PersonInvoker, receiver: PersonReceiver) -> Non
     assert receiver.get_persons() == [Person(1, "John", 62)]
 
 
-def test_create_command_create_multiple_elements(invoker: PersonInvoker, receiver: PersonReceiver) -> None:
+def test_create_command_create_multiple_elements(
+    invoker: PersonInvoker, receiver: PersonReceiver
+) -> None:
     invoker.add_command(CreatePersonCommand(receiver, "John", 62))
     invoker.add_command(CreatePersonCommand(receiver, "Peter", 43))
     invoker.add_command(CreatePersonCommand(receiver, "James", 21))
@@ -61,7 +63,9 @@ def test_update_without_id_fails(invoker: PersonInvoker, receiver: PersonReceive
         invoker.run_commands()
 
 
-def test_ids_stay_unique_after_update_and_delete(invoker: PersonInvoker, receiver: PersonReceiver) -> None:
+def test_ids_stay_unique_after_update_and_delete(
+    invoker: PersonInvoker, receiver: PersonReceiver
+) -> None:
     invoker.add_command(CreatePersonCommand(receiver, "John", 62))
     invoker.add_command(CreatePersonCommand(receiver, "Peter", 43))
     invoker.add_command(UpdatePersonCommand(receiver, Person(1, "Paul", 34)))

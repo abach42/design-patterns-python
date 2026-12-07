@@ -9,15 +9,11 @@ def test_iterator_pattern() -> None:
     aggregate = ConcreteAggregate(numbers)
     iterator = aggregate.create_iterator()
 
-    result = []
-    for item in iterator:
-        result.append(item)
-
-    assert result == [1, 2, 3, 4, 5]
+    assert list(iterator) == [1, 2, 3, 4, 5]
 
 
 def test_iterator_exception() -> None:
-    aggregate = ConcreteAggregate([])
+    aggregate: ConcreteAggregate[int] = ConcreteAggregate([])
     iterator = aggregate.create_iterator()
 
     assert not iterator.has_next()

@@ -3,24 +3,23 @@ from .visitor import Visitor
 
 
 class LionElement(Element):
-
     def __init__(self) -> None:
-        self._lion_fed = False
-        self._lion_teeth_healthy = False
+        self._fed = False
+        self._health_checked = False
 
     def accept(self, visitor: Visitor) -> None:
         visitor.visit_lion(self)
 
     @property
-    def fed_up(self) -> bool:
-        return self._lion_fed
+    def is_fed(self) -> bool:
+        return self._fed
 
     def feed_lion(self) -> None:
-        self._lion_fed = True
+        self._fed = True
 
     @property
-    def health_checked(self) -> bool:
-        return self._lion_teeth_healthy
+    def is_health_checked(self) -> bool:
+        return self._health_checked
 
     def care_lion(self) -> None:
-        self._lion_teeth_healthy = True
+        self._health_checked = True

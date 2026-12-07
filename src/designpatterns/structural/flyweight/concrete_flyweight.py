@@ -2,7 +2,6 @@ from .flyweight import Flyweight
 
 
 class ConcreteFlyweight(Flyweight):
-
     def __init__(self, intrinsic_state: str) -> None:
         self._intrinsic_state = intrinsic_state
 

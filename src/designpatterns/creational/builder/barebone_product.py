@@ -1,12 +1,14 @@
 from dataclasses import dataclass
 
+from .builder import CoolerType
+
 
 @dataclass(frozen=True)
 class BareboneProduct:
     cpu: str
     ram_size: int
     hard_disk_size: int
-    cooler: str
+    cooler: CoolerType | None
 
     def __str__(self) -> str:
         return (

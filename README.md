@@ -79,6 +79,7 @@ While the Singleton pattern can be useful in certain situations, it's also often
 :pencil2: The Factory Method is a creational pattern that defines a method for creating an object. Which type is instantiated is decided by the concrete class that implements this method.
 
 **Use when:** a class can't anticipate which concrete type it must create, and subclasses should decide.
+
 **Avoid when:** there is only one product type – a constructor or a factory function is enough.
 
 :bulb: [Factory Method Python source code](src/designpatterns/creational/factorymethod)
@@ -103,6 +104,7 @@ shape = product.get_shape()
 :pencil2: The Abstract Factory pattern is a creational design pattern that provides an interface for creating families of related or dependent objects without specifying their concrete classes. It's useful when you need to ensure that the created objects are compatible with each other and when you want to hide the implementation details of the creation process.
 
 **Use when:** several products must be created as a consistent family (e.g. UI widgets per theme).
+
 **Avoid when:** you have a single product type – use a Factory Method instead.
 
 :bulb: [Abstract Factory Python source code](src/designpatterns/creational/abstractfactory)
@@ -124,9 +126,10 @@ result_b = str(second_factory.create_product_b())  # "Id:ProductB2"
 
 ### Builder Pattern in Python
 
-:pencil2: The Builder pattern is a creational pattern that composes data in steps and separates the construction process from the representation. It allows you to produce different types and representations of an object using the same construction process. This pattern is particularly useful when dealing with objects that have numerous parameters or configurations, as it provides a clear way to separate the construction logic from the rest of the code. See variants in the [Builder pytest test](tests/creational/builder/test_builder.py).
+:pencil2: The Builder pattern is a creational pattern that composes data in steps and separates the construction process from the representation. It allows you to produce different types and representations of an object using the same construction process. This pattern is particularly useful when dealing with objects that have numerous parameters or configurations, as it provides a clear way to separate the construction logic from the rest of the code.
 
 **Use when:** an object has many (optional) parameters or must be assembled in steps.
+
 **Avoid when:** an object has only a few required fields – a constructor or a dataclass is clearer.
 
 :bulb: [Builder Python source code](src/designpatterns/creational/builder)
@@ -150,6 +153,7 @@ print(barebone_product)
 :pencil2: The Prototype Pattern is a creational design pattern used to create objects based on a template of an existing object through cloning. It is particularly useful when creating a new instance by copying an existing one is more efficient than creating it from scratch.
 
 **Use when:** object creation is expensive and many similar objects are needed.
+
 **Avoid when:** objects hold deep or circular references that make cloning error-prone – `copy.deepcopy` helps, but think twice.
 
 :bulb: [Prototype Python source code](src/designpatterns/creational/prototype)
@@ -159,14 +163,13 @@ print(barebone_product)
 #### Prototype client code example
 
 ```python
-circle_prototype = CirclePrototype()
-circle_prototype.x = 1
-circle_prototype.y = 1
-circle_prototype.radius = 10
-circle_prototype.color = "blue"
+circle_prototype = CirclePrototype(x=1, y=1, color="blue", radius=10)
 
 circle = circle_prototype.clone()
+circle.color = "red"  # the prototype stays blue
 ```
+
+`clone()` uses `copy.deepcopy`, so subclasses only add fields and inherit the cloning.
 
 ## Structural Design Patterns in Python
 
@@ -177,6 +180,7 @@ Structural patterns describe how classes and objects are composed into larger st
 :pencil2: The Adapter pattern is a design pattern that adapts the interface of an existing object so that it can be used by a class that was originally incompatible with this object. The Adapter pattern is often used to integrate existing class libraries or external APIs without needing to change their codebase.
 
 **Use when:** you need to use an existing class or external API whose interface doesn't match yours.
+
 **Avoid when:** you control both sides – change the interface instead.
 
 The Adapter pattern consists of three main components:
@@ -192,13 +196,15 @@ The Adapter pattern consists of three main components:
 #### Adapter client code example
 
 ```python
-fake_api_adaptee: ApiAdaptee[str] = lambda: '{"id": 42, "name": "John Doe"}'
-api_target: Target[Record] = ApiAdapter(fake_api_adaptee)
-actual_record = api_target.fetch_data()
-expected_record = Record(42, "John Doe")
+def fetch_from_api() -> str:
+    return '{"id": 42, "name": "John Doe"}'
+
+
+target: Target[Record] = ApiAdapter(fetch_from_api)
+record = target.fetch_data()  # Record(id=42, name="John Doe")
 ```
 
-In this example `fake_api_adaptee` represents external code or an API without code insight.
+In this example `fetch_from_api` represents external code or an API without code insight. Malformed data raises an exception instead of being hidden behind an empty record.
 
 ### Bridge Pattern in Python
 
@@ -207,6 +213,7 @@ In this example `fake_api_adaptee` represents external code or an API without co
 Implementor defines the interface for implementation classes. Concrete Implementors provide the specific implementation of the Implementor interface.
 
 **Use when:** two dimensions (e.g. shape and renderer) would otherwise multiply into a class explosion.
+
 **Avoid when:** there is only one implementation – the extra indirection adds nothing.
 
 :bulb: [Bridge Python source code](src/designpatterns/structural/bridge/)
@@ -226,14 +233,14 @@ result = circle.draw()  # an Ellipse
 renderer3d = Renderer3D()
 circle = Circle(renderer3d, 5.0, Point(10, 10))
 
-result = circle.draw()  # a Circle3DHelper
+result = circle.draw()  # a Circle3D
 ```
 
 ```python
 renderer3d = Renderer3D()
 rectangle = Rectangle(renderer3d, 10.0, 5.0, Point(0, 0))
 
-result = rectangle.draw()  # a Rectangle3DHelper
+result = rectangle.draw()  # a Rectangle3D
 ```
 
 ### Composite Pattern in Python
@@ -241,6 +248,7 @@ result = rectangle.draw()  # a Rectangle3DHelper
 :pencil2: The Composite Pattern is a structural design pattern used to represent part-whole hierarchies as tree structures. It lets clients treat individual objects (leaves) and compositions of objects (composites) uniformly.
 
 **Use when:** you model trees such as file systems, menus or organization charts.
+
 **Avoid when:** leaves and containers need very different interfaces.
 
 :bulb: [Composite Python source code](src/designpatterns/structural/composite/)
@@ -260,6 +268,13 @@ folder1.add_component(file1)
 folder1.add_component(file2)
 
 folder2.add_component(folder1)
+
+folder2.get_size()  # 320 - the same call works for a file and a folder
+print(folder2.show_details())
+# Folder: Folder2
+#   Folder: Folder1
+#     File: file1.txt (120 KB)
+#     File: file2.txt (200 KB)
 ```
 
 ### Decorator Pattern in Python
@@ -269,6 +284,7 @@ folder2.add_component(folder1)
 The Decorator pattern allows you to stack decorators on top of each other, each adding its own behavior, and provides a flexible way to modify the behavior of individual objects at runtime.
 
 **Use when:** you need combinable extensions at runtime instead of a subclass for every combination.
+
 **Avoid when:** the order of many small wrappers becomes hard to understand and debug.
 
 :bulb: [Decorator Python source code](src/designpatterns/structural/decorator/)
@@ -292,6 +308,7 @@ print(f"{order.calculate_price():.2f}")
 :pencil2: The Facade pattern provides a simplified interface to a set of complex subsystems. It allows clients to interact with a single unified interface without needing to understand the inner workings of each subsystem.
 
 **Use when:** clients need a simple entry point to a complex subsystem.
+
 **Avoid when:** the facade grows into a "god object" that knows everything.
 
 :bulb: [Facade Python source code](src/designpatterns/structural/facade)
@@ -323,6 +340,7 @@ class OrderFacade:
 The pattern is useful when a system needs to handle a large number of fine-grained objects efficiently, such as characters in a text editor, tiles in a game, or icons in a UI.
 
 **Use when:** a huge number of similar objects causes memory pressure.
+
 **Avoid when:** there are few objects – the added complexity doesn't pay off. (In CPython, `sys.intern` or small-int caching already do this for you in many cases.)
 
 Components:
@@ -365,9 +383,10 @@ result = unshared.operation("external context")
 
 ### Proxy Pattern in Python
 
-:pencil2: The Proxy pattern is a structural design pattern that provides a surrogate or placeholder for another object to control access to it. This can be useful for lazy initialization, access control, logging, or caching. The Proxy implements the same interface as the RealSubject and delegates calls to it, while possibly adding extra behavior.
+:pencil2: The Proxy pattern is a structural design pattern that provides a surrogate or placeholder for another object to control access to it. This can be useful for lazy initialization, access control, logging, or caching. The example is a virtual proxy that creates the expensive RealSubject only on first access. The Proxy implements the same interface as the RealSubject and delegates calls to it, while possibly adding extra behavior.
 
 **Use when:** you need lazy loading, access control, caching or logging around an object.
+
 **Avoid when:** a decorator or a framework feature already covers it.
 
 :bulb: [Proxy Python source code](src/designpatterns/structural/proxy)
@@ -377,10 +396,9 @@ result = unshared.operation("external context")
 #### Proxy client code example
 
 ```python
-real = RealSubject()
-proxy = Proxy(real)
+proxy = Proxy()  # the expensive RealSubject is not created yet
 
-result = proxy.get_data()
+result = proxy.get_data()  # creates the RealSubject on first access
 ```
 
 ## Behavioral Design Patterns in Python
@@ -392,6 +410,7 @@ Behavioral patterns describe how objects communicate and how responsibilities ar
 :pencil2: The Chain of Responsibility pattern is a design pattern where a request is passed through a chain of handlers. Each handler decides either to process the request or pass it to the next handler in the chain. It promotes loose coupling between the sender and receiver of a request and is commonly used in scenarios like event handling or middleware processing in web applications.
 
 **Use when:** a request runs through configurable processing steps (filters, middleware, validation).
+
 **Avoid when:** the order is fixed and short – plain function calls are easier to follow.
 
 :bulb: [Chain of Responsibility Python source code](src/designpatterns/behavioral/chain/context/)
@@ -401,15 +420,14 @@ Behavioral patterns describe how objects communicate and how responsibilities ar
 #### Chain of Responsibility client code example
 
 ```python
-member_list = MemberList()
-member_list.append(Member("John", 50))
-member_list.append(Member("Doe", 62))
-member_list.append(Member("Marilyn", 32))
+members = [Member("John", 50), Member("Doe", 62), Member("Marilyn", 32)]
 
 AbstractHandler.initialize_chain(
-    FilterHandler(member_list, 30),
-    SortByAgeHandler(member_list),
+    FilterHandler(members, 40),
+    SortByAgeHandler(members),
 ).handle()
+
+members  # [Member("John", 50), Member("Doe", 62)]
 ```
 
 #### Variant 1: Simple Chain of Responsibility
@@ -418,7 +436,7 @@ This example works without a data context, and handlers do not decide whether to
 
 :bulb: [Simple Chain of Responsibility Python source code](src/designpatterns/behavioral/chain/simple/)
 
-:pill: [Simple Chain of Responsibility pytest test](tests/functional/chain/simple/test_simple_chain.py)
+:pill: [Simple Chain of Responsibility pytest test](tests/behavioral/chain/simple/test_simple_chain.py)
 
 ##### Client code example
 
@@ -431,7 +449,7 @@ first_handler.handle()
 
 #### Variant 2: Chain of Responsibility with delegated handling
 
-Here the data context is passed through the process. Handlers don't care about calling the next handler or building the chain; the handling is steered from outside of the handle method.
+Here the data is passed through the process. Handlers don't care about calling the next handler or building the chain; the `Chain` steers the handling from outside. Each handler returns a new list, so the input stays unchanged.
 
 :bulb: [Delegating Chain of Responsibility Python source code](src/designpatterns/behavioral/chain/delegation/)
 
@@ -440,22 +458,14 @@ Here the data context is passed through the process. Handlers don't care about c
 ##### Client code example
 
 ```python
-member_list = MemberList()
-member_list.append(Member("John", 50))
-member_list.append(Member("Doe", 62))
-member_list.append(Member("Marilyn", 32))
+members = [Member("John", 50), Member("Doe", 62), Member("Marilyn", 32)]
 
-Chain()
+result = (
+    Chain()
     .add(FilterHandler(40))
     .add(SortByAgeHandler())
-    .process(member_list)
-```
-
-> Handling guard can vary in complexity...
-
-```python
-if not member_list:
-    return member_list
+    .process(members)
+)  # [Member("John", 50), Member("Doe", 62)]
 ```
 
 ### Command Pattern in Python
@@ -464,6 +474,7 @@ if not member_list:
 This behavioral pattern separates tasks into small steps, enables high reusability and can be used for asynchronous execution.
 
 **Use when:** you need undo/redo, queues, logging or deferred execution of operations.
+
 **Avoid when:** a simple function call or a lambda does the job.
 
 :bulb: [Command Python source code](src/designpatterns/behavioral/command)
@@ -496,6 +507,7 @@ Each rule or symbol of the grammar corresponds to a class implementing a common 
 This pattern is suitable for small domain-specific languages, rule engines, and formula evaluators.
 
 **Use when:** you evaluate a small, stable grammar (boolean rules, simple formulas).
+
 **Avoid when:** the grammar is large or changes often – use a parser generator instead.
 
 * `Expression` – defines the `interpret(context)` interface.
@@ -536,6 +548,7 @@ result = expr.interpret(context)  # False
 :pencil2: The Iterator Pattern simplifies traversing collections without exposing their structure. With a custom iterator, you can tailor traversal to specific needs. Python's built-in iterators (`iter()` / `for` loops) streamline iteration over standard collections, ensuring consistency and interoperability.
 
 **Use when:** a custom data structure should be traversable without exposing its internals.
+
 **Avoid when:** a standard Python collection or iterator already provides what you need.
 
 #### Variant 1: Using Python's built-in iterator
@@ -553,13 +566,10 @@ result = expr.interpret(context)  # False
 #### Iterator client code example
 
 ```python
-numbers = [1, 2]
-aggregate = ConcreteAggregate(numbers)
-iterator = aggregate.create_iterator()
+aggregate = ConcreteAggregate([1, 2])
 
-result = []
-for item in iterator:
-    result.append(item)
+for item in aggregate.create_iterator():
+    print(item)
 ```
 
 ### Mediator Pattern in Python
@@ -569,6 +579,7 @@ for item in iterator:
 When a 'colleague' sends a message through the mediator, the mediator distributes the message to all other 'colleagues' except the sender. This bidirectional communication demonstrates the Mediator pattern's central idea: decoupling the objects communicating with each other by introducing a mediator object. Instead of directly interacting with each other, objects communicate through the mediator, which encapsulates the communication logic and facilitates indirect communication between them.
 
 **Use when:** many objects talk to each other and the dependencies become a tangled web.
+
 **Avoid when:** only two objects interact – the mediator just adds indirection.
 
 :bulb: [Mediator Python source code](src/designpatterns/behavioral/mediator/)
@@ -598,6 +609,7 @@ german_colleague.last_received_message  # "Hallo Welt: ładna pogoda!"
 :pencil2: The Memento pattern captures and externalizes an object's internal state without violating encapsulation. The object creates a memento that stores its state, which can later be restored. This pattern is particularly useful when the state of an object needs to be saved and restored, such as in undo mechanisms or checkpoints in an application.
 
 **Use when:** you need undo, snapshots or checkpoints without exposing internal state.
+
 **Avoid when:** the state is large and snapshots become too expensive in memory.
 
 :bulb: [Memento Python source code](src/designpatterns/behavioral/memento/)
@@ -609,10 +621,13 @@ german_colleague.last_received_message  # "Hallo Welt: ładna pogoda!"
 ```python
 originator = Originator("foo")
 caretaker = Caretaker()
-originator.change_state("bar")
+
+originator.append_state("bar")
 caretaker.add_memento(originator.create_snapshot())
+originator.append_state("baz")  # state: "foo, bar, baz"
+
 originator.restore_snapshot(caretaker.get_memento(0))
-actual_foo_bar = originator.state
+originator.state  # "foo, bar"
 ```
 
 ### Observer Pattern in Python
@@ -620,6 +635,7 @@ actual_foo_bar = originator.state
 :pencil2: The Observer Pattern is a design pattern where an object (the subject) maintains a list of its dependents (observers) and notifies them of any state changes. This allows for loose coupling between components, making it easier to maintain and extend the system.
 
 **Use when:** several objects must react to state changes of another object (events, UI updates).
+
 **Avoid when:** notification chains become hard to trace – consider explicit calls or an event bus.
 
 :bulb: [Observer Python source code](src/designpatterns/behavioral/observer/simple/)
@@ -634,7 +650,6 @@ CalculateDistanceObserver(subject)
 CalculateDurationObserver(subject)
 
 route = RouteEntity("way home", Point(0, 0), Point(20, 20))
-# subject.detach_observer(...)  # some concrete observer
 subject.set_state_entity(route)
 
 print(f"You would have {route.duration:.2f} h to travel")
@@ -642,9 +657,9 @@ print(f"You would have {route.duration:.2f} h to travel")
 
 #### Variant: Observer with a property-change event
 
-This example mirrors Java's `PropertyChangeListener`: the subject fires a `PropertyChangeEvent` when its entity is replaced, and each observer reacts only to events for its own subject. Registration and notification are delegated to the subject.
+This example is modelled after Java's `PropertyChangeListener`: the subject fires a `PropertyChangeEvent` (source, property name, old and new value) when its entity is replaced, and each observer reacts only to the property it is interested in.
 
-The client code is the same as above – the interface did not change.
+The client code is the same as above – the interface of the subject did not change.
 
 :bulb: [Observer with PropertyChangeEvent Python source code](src/designpatterns/behavioral/observer/propertychange/)
 
@@ -657,6 +672,7 @@ The client code is the same as above – the interface did not change.
 In practice, each State encapsulates rules of transitions, and the Context delegates behavior to its current state.
 
 **Use when:** behavior depends on a state with clear transitions (workflows, documents, orders).
+
 **Avoid when:** there are only two or three states with trivial logic – a `match` over an enum is enough.
 
 :bulb: [State Python source code](src/designpatterns/behavioral/state)
@@ -686,7 +702,8 @@ third_state = document.state_name
 The key idea behind the Strategy pattern is to encapsulate algorithms into separate classes and make them interchangeable. This allows the client to select the appropriate algorithm at runtime.
 
 **Use when:** an algorithm must be exchangeable at runtime (pricing, sorting, calculation rules).
-**Avoid when:** the algorithm never changes – a plain function is enough.
+
+**Avoid when:** the algorithm never changes – a plain function is enough. In Python, a strategy can also be just a callable (e.g. `operator.add`).
 
 :bulb: [Strategy Python source code](src/designpatterns/behavioral/strategy/)
 
@@ -695,21 +712,21 @@ The key idea behind the Strategy pattern is to encapsulate algorithms into separ
 #### Strategy client code example
 
 ```python
-calculator = CalculatorContext()
-calculator.set_behavior(AdditionStrategy())
+calculator = CalculatorContext(AdditionStrategy())
 calculator.calculate(2, 6)  # 8
-calculator.set_behavior(MultiplicationStrategy())
+calculator.set_strategy(MultiplicationStrategy())
 calculator.calculate(2, 6)  # 12
 ```
 
 ### Template Method Pattern in Python
 
-:pencil2: Gang of Four describes the purpose of the "Template Method" pattern as [follows:](https://archive.org/details/designpatternsel00gamm/page/324/mode/2up)
+:pencil2: Gang of Four describes the intent of the Template Method pattern [as follows](https://archive.org/details/designpatternsel00gamm/page/324/mode/2up):
 "Define the skeleton of an algorithm in an operation, deferring some steps to subclasses. Template Method lets subclasses redefine certain steps of an algorithm without changing the algorithm's structure."
 
 It's a way to outline the steps of a process while letting subclasses fill in the details. Think of it as a recipe: the main steps are fixed, but you can choose the ingredients for some parts.
 
 **Use when:** several classes share the same process and differ only in individual steps.
+
 **Avoid when:** deep inheritance hierarchies arise – prefer composition with a Strategy.
 
 :bulb: [Template Method Python source code](src/designpatterns/behavioral/template)
@@ -735,6 +752,7 @@ product_processor.saved_data    # [ProductData("Laptop", 999.0), ProductData("Ph
 The Visitor pattern is often used when you want to perform operations on various elements of a structure without changing their class hierarchy. It provides a way to add new behavior to elements of a structure without modifying the elements themselves.
 
 **Use when:** you add many operations to a stable class hierarchy.
+
 **Avoid when:** new element types are added often – every visitor has to change. In modern Python, `functools.singledispatch` or a `match` statement are often simpler.
 
 :bulb: [Visitor Python source code](src/designpatterns/behavioral/visitor)
@@ -756,34 +774,22 @@ zoo.visit_animals(feeding_visitor)
 zoo.visit_animals(veterinarian_visitor)
 ```
 
-You could use the callable interface instead of defining `accept` on your own:
-
-```diff
-- class Element(Protocol):
--     def accept(self, visitor: Visitor) -> None: ...
-+ class Element(Protocol):
-+     def __call__(self, visitor: Visitor) -> None: ...
-```
-
-The loop in `ObjectStructure` would do the same job:
-
-```diff
-  def visit_animals(self, visitor: Visitor) -> None:
--     for animal in self.animals:
--         animal.accept(visitor)
-+     for animal in self.animals:
-+         animal(visitor)
-```
-
 ## Run the examples
 
-Requirements: Python 3.12+ and pytest.
+Requirements: Python 3.12+. With [uv](https://docs.astral.sh/uv/):
 
 ```shell
 git clone https://github.com/abach42/design-patterns-python.git
 cd design-patterns-python
-pip install pytest
-pytest
+uv run pytest
+```
+
+Without uv, `pip install pytest` and `pytest` work as well. The checks that CI runs:
+
+```shell
+uv run ruff check .
+uv run ruff format --check src tests
+uv run mypy
 ```
 
 Each pattern lives in its own package under `src/designpatterns/{creational|structural|behavioral}`, and the matching pytest tests are in `tests/`.

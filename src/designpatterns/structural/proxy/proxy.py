@@ -3,14 +3,16 @@ from .subject import Subject
 
 
 class Proxy(Subject):
+    """Virtual proxy: creates the expensive RealSubject only on first access."""
 
-    def __init__(self, real_subject: RealSubject) -> None:
-        self._real_subject = real_subject
-        self._accessed = False
+    def __init__(self) -> None:
+        self._real_subject: RealSubject | None = None
 
     def get_data(self) -> str:
-        self._accessed = True
+        if self._real_subject is None:
+            self._real_subject = RealSubject()
         return self._real_subject.get_data()
 
-    def was_accessed(self) -> bool:
-        return self._accessed
+    @property
+    def is_initialized(self) -> bool:
+        return self._real_subject is not None

@@ -4,7 +4,6 @@ from .person_receiver import PersonReceiver
 
 
 class UpdatePersonCommand(Command):
-
     def __init__(self, receiver: PersonReceiver, person: Person) -> None:
         self._receiver = receiver
         self._person = person

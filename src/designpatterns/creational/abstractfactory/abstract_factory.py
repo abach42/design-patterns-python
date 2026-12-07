@@ -5,7 +5,6 @@ from .abstract_product_b import AbstractProductB
 
 
 class AbstractFactory(ABC):
-
     @abstractmethod
     def create_product_a(self) -> AbstractProductA: ...
 

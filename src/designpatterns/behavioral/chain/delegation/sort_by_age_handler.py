@@ -1,13 +1,7 @@
-from .chain import MemberList
-from .handable import Handable
+from .chain import Member
+from .handler import Handler
 
 
-class SortByAgeHandler(Handable):
-
-    def handle(self, member_list: MemberList) -> MemberList:
-        if not member_list:
-            return member_list
-
-        member_list.sort(key=lambda member: member.age)
-
-        return member_list
+class SortByAgeHandler(Handler):
+    def handle(self, members: list[Member]) -> list[Member]:
+        return sorted(members, key=lambda member: member.age)
