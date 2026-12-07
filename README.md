@@ -762,11 +762,11 @@ It's a way to outline the steps of a process while letting subclasses fill in th
 ```python
 user_processor = UserProcessor()
 user_processor.process_data()
-user_processor.saved_data       # [UserData("Alice"), UserData("John")] - overrides the process hook
+user_processor.saved_data       # (UserData("Alice"), UserData("John")) - overrides the process hook
 
 product_processor = ProductProcessor()
 product_processor.process_data()
-product_processor.saved_data    # [ProductData("Laptop", 999.0), ProductData("Phone", 599.0)] - keeps the default hook
+product_processor.saved_data    # (ProductData("Laptop", 999.0), ProductData("Phone", 599.0)) - keeps the default hook
 ```
 
 ### Visitor Pattern in Python

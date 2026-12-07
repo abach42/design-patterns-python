@@ -6,8 +6,8 @@ from .builder import Builder, CoolerType
 
 class BareboneConcreteBuilder(Builder):
     def add_cooler(self) -> Self:
-        self.cooler = CoolerType.SMALL
+        self._cooler = CoolerType.SMALL
         return self
 
     def build(self) -> BareboneProduct:
-        return BareboneProduct(self.cpu, self.ram_size, self.hard_disk_size, self.cooler)
+        return BareboneProduct(self._cpu, self._ram_size, self._hard_disk_size, self._cooler)

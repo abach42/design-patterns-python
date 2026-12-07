@@ -1,11 +1,13 @@
+from dataclasses import dataclass
+
 from .file_system_component import FileSystemComponent
 
 
 # Leaf
+@dataclass(frozen=True)
 class File(FileSystemComponent):
-    def __init__(self, name: str, size: int) -> None:
-        self.name = name
-        self.size = size
+    name: str
+    size: int
 
     def get_size(self) -> int:
         return self.size
