@@ -1,7 +1,9 @@
-from .memento import Memento
+from .originator import Memento
 
 
 class Caretaker:
+    """Keeps the history of snapshots without looking inside them."""
+
     def __init__(self) -> None:
         self._mementos: list[Memento] = []
 

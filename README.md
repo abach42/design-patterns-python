@@ -650,6 +650,8 @@ originator.restore_snapshot(caretaker.get_memento(0))
 originator.state  # "foo, bar"
 ```
 
+Python cannot make the memento's state truly private. The `Memento` therefore lives in the module of the `Originator` and keeps its state in a module-private attribute: the `Caretaker` stores snapshots, but has no public way to read them.
+
 ### Observer Pattern in Python
 
 :pencil2: The Observer Pattern is a design pattern where an object (the subject) maintains a list of its dependents (observers) and notifies them of any state changes. This allows for loose coupling between components, making it easier to maintain and extend the system.
