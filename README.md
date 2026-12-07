@@ -167,7 +167,7 @@ circle = circle_prototype.clone()
 circle.color = "red"  # the prototype stays blue
 ```
 
-`clone()` uses `copy.deepcopy`, so subclasses only add fields and inherit the cloning.
+`Prototype` is only the role: `clone()` uses `copy.deepcopy`, so subclasses only add fields and inherit the cloning. The data lives in `ColoredShape`, a `kw_only` dataclass, so subclasses can add required fields without dummy defaults. In Python, `copy.copy`/`copy.deepcopy` already are the prototype protocol, and `dataclasses.replace(circle, color="red")` clones with changes.
 
 ## Structural Design Patterns in Python
 

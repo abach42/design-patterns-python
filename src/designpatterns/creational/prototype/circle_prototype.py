@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 
-from .prototype import Prototype
+from .colored_shape import ColoredShape
 
 
-@dataclass
-class CirclePrototype(Prototype):
-    radius: int = 0
+@dataclass(kw_only=True)
+class CirclePrototype(ColoredShape):
+    radius: int
