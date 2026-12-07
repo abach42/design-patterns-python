@@ -15,5 +15,8 @@ class StreamAdapter(Target[Record]):
         if first_line is None:
             raise ValueError("The stream is empty")
 
-        record_id, name = first_line.split(",", maxsplit=1)
+        # lines read from a text stream keep their line ending
+        record_id, separator, name = first_line.rstrip("\r\n").partition(",")
+        if not separator:
+            raise ValueError(f"Expected 'id,name', got {first_line!r}")
         return Record(int(record_id), name)
