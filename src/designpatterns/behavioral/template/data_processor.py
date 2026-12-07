@@ -12,7 +12,7 @@ class DataProcessor[T](ABC):
     @final
     def process_data(self) -> None:
         data_list = self.fetch_data()
-        processed = self.process(data_list)
+        processed = self.transform(data_list)
         self._save_data(processed)
 
     @property
@@ -24,7 +24,7 @@ class DataProcessor[T](ABC):
     def fetch_data(self) -> list[T]: ...
 
     # hook: default keeps the data unchanged, subclasses may override
-    def process(self, data_list: list[T]) -> list[T]:
+    def transform(self, data_list: list[T]) -> list[T]:
         return data_list
 
     # invariant step: the same for every subclass

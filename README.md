@@ -495,12 +495,12 @@ This behavioral pattern separates tasks into small steps, enables high reusabili
 
 :pill: [Command pytest test](tests/behavioral/command/test_command.py)
 
-In this example the receiver also acts as data storage; both could be separated. It hands out ids from a counter, so ids stay unique after updates and deletes. The invoker removes each command from its queue when it runs it.
+In this example the receiver also acts as data storage; both could be separated. It hands out ids from a counter, so ids stay unique after updates and deletes. The invoker is a `CommandQueue`: it knows nothing about persons and removes each command from its queue when it runs it.
 
 #### Command client code example
 
 ```python
-invoker = PersonInvoker()
+invoker = CommandQueue()
 receiver = PersonReceiver()
 
 invoker.add_command(CreatePersonCommand(receiver, "John", 62))
@@ -777,7 +777,7 @@ It's a way to outline the steps of a process while letting subclasses fill in th
 ```python
 user_processor = UserProcessor()
 user_processor.process_data()
-user_processor.saved_data       # (UserData("Alice"), UserData("John")) - overrides the process hook
+user_processor.saved_data       # (UserData("Alice"), UserData("John")) - overrides the transform hook
 
 product_processor = ProductProcessor()
 product_processor.process_data()

@@ -3,7 +3,7 @@ from collections import deque
 from .command import Command
 
 
-class PersonInvoker:
+class CommandQueue:
     def __init__(self) -> None:
         self._commands: deque[Command] = deque()
 
