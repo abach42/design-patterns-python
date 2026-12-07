@@ -1,14 +1,15 @@
+import pytest
+
+from designpatterns.behavioral.mediator.colleague import NotJoinedError
 from designpatterns.behavioral.mediator.concrete_german_colleague import ConcreteGermanColleague
 from designpatterns.behavioral.mediator.concrete_polish_colleague import ConcretePolishColleague
 from designpatterns.behavioral.mediator.mediator import Mediator
 
 
-def test_mediator() -> None:
+def test_mediator_passes_messages_to_the_other_colleagues() -> None:
     mediator = Mediator()
-
-    german_colleague = ConcreteGermanColleague(mediator)
-    polish_colleague = ConcretePolishColleague(mediator)
-
+    german_colleague = ConcreteGermanColleague()
+    polish_colleague = ConcretePolishColleague()
     mediator.add_colleague(german_colleague)
     mediator.add_colleague(polish_colleague)
 
@@ -17,3 +18,8 @@ def test_mediator() -> None:
 
     assert polish_colleague.last_received_message == "Witaj świecie: Schönes Wetter!"
     assert german_colleague.last_received_message == "Hallo Welt: ładna pogoda!"
+
+
+def test_colleague_outside_a_mediator_cannot_send() -> None:
+    with pytest.raises(NotJoinedError):
+        ConcreteGermanColleague().send("Hallo?")

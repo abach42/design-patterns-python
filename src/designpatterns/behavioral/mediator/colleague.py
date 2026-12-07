@@ -7,13 +7,23 @@ if TYPE_CHECKING:
     from .mediator import Mediator
 
 
+class NotJoinedError(RuntimeError):
+    """Raised when a colleague sends before it was added to a mediator."""
+
+
 class Colleague(ABC):
-    def __init__(self, mediator: Mediator) -> None:
-        self.mediator = mediator
+    def __init__(self) -> None:
+        self._mediator: Mediator | None = None
         self.last_received_message: str | None = None
+
+    # called by Mediator.add_colleague, so both sides are connected in one step
+    def join(self, mediator: Mediator) -> None:
+        self._mediator = mediator
 
     @abstractmethod
     def receive(self, message: str) -> None: ...
 
     def send(self, message: str) -> None:
-        self.mediator.send_message(message, self)
+        if self._mediator is None:
+            raise NotJoinedError("Add the colleague to a mediator before sending")
+        self._mediator.send_message(message, self)

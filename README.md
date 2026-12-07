@@ -613,8 +613,8 @@ When a 'colleague' sends a message through the mediator, the mediator distribute
 ```python
 mediator = Mediator()
 
-german_colleague = ConcreteGermanColleague(mediator)
-polish_colleague = ConcretePolishColleague(mediator)
+german_colleague = ConcreteGermanColleague()
+polish_colleague = ConcretePolishColleague()
 
 mediator.add_colleague(german_colleague)
 mediator.add_colleague(polish_colleague)

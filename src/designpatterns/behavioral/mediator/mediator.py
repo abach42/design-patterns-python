@@ -12,8 +12,9 @@ class Mediator:
 
     def add_colleague(self, colleague: Colleague) -> None:
         self._colleagues.append(colleague)
+        colleague.join(self)
 
-    def send_message(self, message: str, colleague: Colleague) -> None:
+    def send_message(self, message: str, sender: Colleague) -> None:
         for other in self._colleagues:
-            if other is not colleague:
+            if other is not sender:
                 other.receive(message)
