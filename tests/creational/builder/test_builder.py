@@ -1,56 +1,56 @@
+from collections.abc import Callable
+
 import pytest
 
 from designpatterns.creational.builder.barebone_concrete_builder import BareboneConcreteBuilder
+from designpatterns.creational.builder.barebone_product import BareboneProduct
+from designpatterns.creational.builder.builder import Builder, CoolerType
 from designpatterns.creational.builder.director import Director
 from designpatterns.creational.builder.tower_concrete_builder import TowerConcreteBuilder
+from designpatterns.creational.builder.tower_product import TowerProduct
+
+type Recipe = Callable[[Director, Builder], None]
 
 
-@pytest.fixture
-def director() -> Director:
-    return Director()
+@pytest.mark.parametrize(
+    ("recipe", "expected_product"),
+    [
+        pytest.param(
+            Director.construct_basic_computer,
+            BareboneProduct("Intel Core i3", 16, 500, CoolerType.SMALL),
+            id="basic",
+        ),
+        pytest.param(
+            Director.construct_gaming_computer,
+            BareboneProduct("Intel Core i9", 64, 2000, CoolerType.SMALL),
+            id="gaming",
+        ),
+    ],
+)
+def test_barebone_builder(recipe: Recipe, expected_product: BareboneProduct) -> None:
+    builder = BareboneConcreteBuilder()
+    recipe(Director(), builder)
+
+    assert builder.build() == expected_product
 
 
-def test_barebone_builder_basic_computer(director: Director) -> None:
-    barebone_builder = BareboneConcreteBuilder()
-    director.construct_basic_computer(barebone_builder)
-    barebone_product = barebone_builder.build()
+@pytest.mark.parametrize(
+    ("recipe", "expected_product"),
+    [
+        pytest.param(
+            Director.construct_basic_computer,
+            TowerProduct("Intel Core i3", 16, 500, CoolerType.LARGE),
+            id="basic",
+        ),
+        pytest.param(
+            Director.construct_gaming_computer,
+            TowerProduct("Intel Core i9", 64, 2000, CoolerType.LARGE),
+            id="gaming",
+        ),
+    ],
+)
+def test_tower_builder(recipe: Recipe, expected_product: TowerProduct) -> None:
+    builder = TowerConcreteBuilder()
+    recipe(Director(), builder)
 
-    expected_product = (
-        "BareboneProduct[cpu=Intel Core i3,ram_size=16,hard_disk_size=500,cooler=SMALL]"
-    )
-
-    assert str(barebone_product) == expected_product
-
-
-def test_barebone_builder_gaming_computer(director: Director) -> None:
-    barebone_builder = BareboneConcreteBuilder()
-    director.construct_gaming_computer(barebone_builder)
-    barebone_product = barebone_builder.build()
-
-    expected_product = (
-        "BareboneProduct[cpu=Intel Core i9,ram_size=64,hard_disk_size=2000,cooler=SMALL]"
-    )
-
-    assert str(barebone_product) == expected_product
-
-
-def test_tower_builder_basic_computer(director: Director) -> None:
-    tower_builder = TowerConcreteBuilder()
-    director.construct_basic_computer(tower_builder)
-    tower_product = tower_builder.build()
-
-    expected_product = "TowerProduct[cpu=Intel Core i3,ram_size=16,hard_disk_size=500,cooler=LARGE]"
-
-    assert str(tower_product) == expected_product
-
-
-def test_tower_builder_gaming_computer(director: Director) -> None:
-    tower_builder = TowerConcreteBuilder()
-    director.construct_gaming_computer(tower_builder)
-    tower_product = tower_builder.build()
-
-    expected_product = (
-        "TowerProduct[cpu=Intel Core i9,ram_size=64,hard_disk_size=2000,cooler=LARGE]"
-    )
-
-    assert str(tower_product) == expected_product
+    assert builder.build() == expected_product

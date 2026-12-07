@@ -143,7 +143,7 @@ barebone_builder = BareboneConcreteBuilder()
 director.construct_basic_computer(barebone_builder)
 barebone_product = barebone_builder.build()
 
-print(barebone_product)
+barebone_product  # BareboneProduct(cpu='Intel Core i3', ram_size=16, hard_disk_size=500, cooler=<CoolerType.SMALL: 'SMALL'>)
 ```
 
 ### Prototype Pattern in Python
