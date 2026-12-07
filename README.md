@@ -666,14 +666,18 @@ originator.state  # "foo, bar"
 
 ```python
 subject = ConcreteRoutingSubject()
-CalculateDistanceObserver(subject)
-CalculateDurationObserver(subject)
+log = RouteLogObserver()
+duration = CalculateDurationObserver()
+subject.attach_observer(log)
+subject.attach_observer(duration)
 
-route = RouteEntity("way home", Point(0, 0), Point(20, 20))
-subject.set_state_entity(route)
+subject.set_state_entity(RouteEntity("way home", Point(0, 0), Point(20, 20)))
 
-print(f"You would have {route.duration:.2f} h to travel")
+log.messages          # ("way home: 28.28 km",)
+duration.duration_h   # 5.66
 ```
+
+The observers react outside the subject and never write into the route: the distance is a derived property of the (immutable) `RouteEntity`. The client attaches the observers itself – a constructor that registers itself with the subject would hide that dependency.
 
 #### Variant: Observer with a property-change event
 

@@ -1,8 +1,5 @@
 import pytest
 
-from designpatterns.behavioral.observer.propertychange.calculate_distance_observer import (
-    CalculateDistanceObserver,
-)
 from designpatterns.behavioral.observer.propertychange.calculate_duration_observer import (
     CalculateDurationObserver,
 )
@@ -13,51 +10,48 @@ from designpatterns.behavioral.observer.propertychange.property_change_event imp
     PropertyChangeEvent,
 )
 from designpatterns.behavioral.observer.propertychange.route_entity import RouteEntity
+from designpatterns.behavioral.observer.propertychange.route_log_observer import (
+    RouteLogObserver,
+)
 from designpatterns.geometry import Point
 
+ROUTE = RouteEntity("way home", Point(0, 0), Point(20, 20))
 
-def test_observers_listen_and_change_routing_information() -> None:
+
+def test_attached_observers_react_to_a_new_route() -> None:
     subject = ConcreteRoutingSubject()
-    CalculateDistanceObserver(subject)
-    CalculateDurationObserver(subject)
+    log = RouteLogObserver()
+    duration = CalculateDurationObserver()
+    subject.attach_observer(log)
+    subject.attach_observer(duration)
 
-    route = RouteEntity("way home", Point(0, 0), Point(20, 20))
-    subject.set_state_entity(route)
+    subject.set_state_entity(ROUTE)
 
-    assert route.distance == pytest.approx(28.284271)
-    assert route.duration == pytest.approx(5.656854)
-
-
-def test_observer_order_does_not_matter() -> None:
-    subject = ConcreteRoutingSubject()
-    CalculateDurationObserver(subject)
-    CalculateDistanceObserver(subject)
-
-    route = RouteEntity("way home", Point(0, 0), Point(20, 20))
-    subject.set_state_entity(route)
-
-    assert route.distance == pytest.approx(28.284271)
-    assert route.duration == pytest.approx(5.656854)
+    assert log.messages == ("way home: 28.28 km",)
+    assert duration.duration_h == pytest.approx(5.656854)
 
 
 def test_detached_observer_is_not_notified() -> None:
     subject = ConcreteRoutingSubject()
-    CalculateDistanceObserver(subject)
-    duration_observer = CalculateDurationObserver(subject)
-    subject.detach_observer(duration_observer)
+    duration = CalculateDurationObserver()
+    subject.attach_observer(duration)
+    subject.detach_observer(duration)
 
-    route = RouteEntity("way home", Point(0, 0), Point(20, 20))
-    subject.set_state_entity(route)
+    subject.set_state_entity(ROUTE)
 
-    assert route.distance == pytest.approx(28.284271)
-    assert route.duration == 0.0
+    assert duration.duration_h is None
+
+
+def test_detaching_an_unknown_observer_is_a_no_op() -> None:
+    subject = ConcreteRoutingSubject()
+
+    subject.detach_observer(RouteLogObserver())
 
 
 def test_observer_ignores_other_properties() -> None:
     subject = ConcreteRoutingSubject()
-    observer = CalculateDistanceObserver(subject)
+    log = RouteLogObserver()
 
-    route = RouteEntity("way home", Point(0, 0), Point(20, 20))
-    observer.property_change(PropertyChangeEvent(subject, "other_property", None, route))
+    log.property_change(PropertyChangeEvent(subject, "other_property", None, ROUTE))
 
-    assert route.distance == 0.0
+    assert log.messages == ()

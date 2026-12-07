@@ -8,14 +8,10 @@ from .subject import STATE_ENTITY
 
 if TYPE_CHECKING:
     from .route_entity import RouteEntity
-    from .subject import Subject
 
 
 class AbstractObserver(PropertyChangeListener["RouteEntity"], ABC):
-    """Registers itself with the subject and reacts only to changes of the route entity."""
-
-    def __init__(self, subject: Subject) -> None:
-        subject.attach_observer(self)
+    """Reacts only to changes of the route entity and ignores other properties."""
 
     def property_change(self, event: PropertyChangeEvent[RouteEntity]) -> None:
         if event.property_name == STATE_ENTITY:

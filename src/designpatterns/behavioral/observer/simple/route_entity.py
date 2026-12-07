@@ -4,16 +4,15 @@ from dataclasses import dataclass
 from designpatterns.geometry import Point
 
 
-@dataclass
+@dataclass(frozen=True)
 class RouteEntity:
     name: str
     location: Point
     destination: Point
-    distance: float = 0.0
-    duration: float = 0.0
 
-    # derived from location and destination only, so observers do not depend on each other
-    def calculate_distance(self) -> float:
+    # a derived value belongs to the entity; observers only read it
+    @property
+    def distance(self) -> float:
         return math.dist(
             (self.location.x, self.location.y),
             (self.destination.x, self.destination.y),

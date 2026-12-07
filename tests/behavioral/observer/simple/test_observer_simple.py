@@ -1,8 +1,5 @@
 import pytest
 
-from designpatterns.behavioral.observer.simple.calculate_distance_observer import (
-    CalculateDistanceObserver,
-)
 from designpatterns.behavioral.observer.simple.calculate_duration_observer import (
     CalculateDurationObserver,
 )
@@ -10,41 +7,42 @@ from designpatterns.behavioral.observer.simple.concrete_routing_subject import (
     ConcreteRoutingSubject,
 )
 from designpatterns.behavioral.observer.simple.route_entity import RouteEntity
+from designpatterns.behavioral.observer.simple.route_log_observer import RouteLogObserver
 from designpatterns.geometry import Point
 
+ROUTE = RouteEntity("way home", Point(0, 0), Point(20, 20))
 
-def test_observers_listen_and_change_routing_information() -> None:
+
+def test_attached_observers_react_to_a_new_route() -> None:
     subject = ConcreteRoutingSubject()
-    CalculateDistanceObserver(subject)
-    CalculateDurationObserver(subject)
+    log = RouteLogObserver()
+    duration = CalculateDurationObserver()
+    subject.attach_observer(log)
+    subject.attach_observer(duration)
 
-    route = RouteEntity("way home", Point(0, 0), Point(20, 20))
-    subject.set_state_entity(route)
+    subject.set_state_entity(ROUTE)
 
-    assert route.distance == pytest.approx(28.284271)
-    assert route.duration == pytest.approx(5.656854)
+    assert log.messages == ("way home: 28.28 km",)
+    assert duration.duration_h == pytest.approx(5.656854)
 
 
-def test_observer_order_does_not_matter() -> None:
+def test_every_change_is_notified() -> None:
     subject = ConcreteRoutingSubject()
-    CalculateDurationObserver(subject)
-    CalculateDistanceObserver(subject)
+    log = RouteLogObserver()
+    subject.attach_observer(log)
 
-    route = RouteEntity("way home", Point(0, 0), Point(20, 20))
-    subject.set_state_entity(route)
+    subject.set_state_entity(ROUTE)
+    subject.set_state_entity(RouteEntity("to work", Point(0, 0), Point(3, 4)))
 
-    assert route.distance == pytest.approx(28.284271)
-    assert route.duration == pytest.approx(5.656854)
+    assert log.messages == ("way home: 28.28 km", "to work: 5.00 km")
 
 
 def test_detached_observer_is_not_notified() -> None:
     subject = ConcreteRoutingSubject()
-    CalculateDistanceObserver(subject)
-    duration_observer = CalculateDurationObserver(subject)
-    subject.detach_observer(duration_observer)
+    duration = CalculateDurationObserver()
+    subject.attach_observer(duration)
+    subject.detach_observer(duration)
 
-    route = RouteEntity("way home", Point(0, 0), Point(20, 20))
-    subject.set_state_entity(route)
+    subject.set_state_entity(ROUTE)
 
-    assert route.distance == pytest.approx(28.284271)
-    assert route.duration == 0.0
+    assert duration.duration_h is None

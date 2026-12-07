@@ -3,8 +3,12 @@ from .route_entity import RouteEntity
 
 
 class CalculateDurationObserver(AbstractObserver):
-    SPEED = 5
+    """Reacts outside the subject: it keeps the travel time of the latest route."""
+
+    SPEED_KMH = 5.0
+
+    def __init__(self) -> None:
+        self.duration_h: float | None = None
 
     def on_entity_change(self, entity: RouteEntity) -> None:
-        # does not read the distance another observer wrote: the order of observers must not matter
-        entity.duration = entity.calculate_distance() / self.SPEED
+        self.duration_h = entity.distance / self.SPEED_KMH
