@@ -317,18 +317,14 @@ print(f"{order.calculate_price():.2f}")
 
 ```python
 facade = OrderFacade()
-result = facade.place_order("Laptop", 2, 2000.0)
+result = facade.place_order("Laptop", 2, Decimal(2000))  # "Shipping 2 units of Laptop"
 ```
-```python
-class OrderFacade:
-    def __init__(self) -> None:
-        self.payment_processor = PaymentProcessor()
-        self.inventory_manager = InventoryManager()
-        self.shipping_service = ShippingService()
 
-    def place_order(self, product: str, quantity: int, amount: float) -> str:
-        # operations accessing attributes of subsystems
-        ...
+If a subsystem refuses the order, the facade raises `OrderFailedError`. The subsystems can be injected – the tests use that to simulate a declined payment:
+
+```python
+facade = OrderFacade(payment_processor=DecliningPayment())
+facade.place_order("Laptop", 2, Decimal(2000))  # raises OrderFailedError
 ```
 
 ### Flyweight Pattern in Python

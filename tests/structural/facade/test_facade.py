@@ -1,25 +1,37 @@
-from designpatterns.structural.facade.order_facade import OrderFacade
+from decimal import Decimal
+
+import pytest
+
+from designpatterns.structural.facade.inventory_manager import InventoryManager
+from designpatterns.structural.facade.order_facade import OrderFacade, OrderFailedError
+from designpatterns.structural.facade.payment_processor import PaymentProcessor
 
 
-def test_order_facade_success() -> None:
-    facade = OrderFacade()
+class OutOfStockInventory(InventoryManager):
+    def check_stock(self, product: str, quantity: int) -> bool:  # noqa: ARG002
+        return False
 
-    result = facade.place_order("Laptop", 2, 2000.0)
+
+class DecliningPayment(PaymentProcessor):
+    def process_payment(self, amount: Decimal) -> bool:  # noqa: ARG002
+        return False
+
+
+def test_order_runs_through_all_subsystems() -> None:
+    result = OrderFacade().place_order("Laptop", 2, Decimal(2000))
 
     assert result == "Shipping 2 units of Laptop"
 
 
-def test_order_facade_stock_failure() -> None:
-    facade = OrderFacade()
+def test_order_fails_without_stock() -> None:
+    facade = OrderFacade(inventory_manager=OutOfStockInventory())
 
-    result = facade.place_order("Laptop", 0, 2000.0)
+    with pytest.raises(OrderFailedError, match="Not enough stock"):
+        facade.place_order("Laptop", 2, Decimal(2000))
 
-    assert result == "Order failed: not enough stock"
 
+def test_order_fails_when_payment_is_declined() -> None:
+    facade = OrderFacade(payment_processor=DecliningPayment())
 
-def test_order_facade_payment_failure() -> None:
-    facade = OrderFacade()
-
-    result = facade.place_order("Laptop", 2, 0.0)
-
-    assert result == "Order failed: payment declined"
+    with pytest.raises(OrderFailedError, match="Payment declined"):
+        facade.place_order("Laptop", 2, Decimal(2000))
