@@ -56,13 +56,6 @@ def test_update_of_unknown_id_fails(invoker: PersonInvoker, receiver: PersonRece
         invoker.run_commands()
 
 
-def test_update_without_id_fails(invoker: PersonInvoker, receiver: PersonReceiver) -> None:
-    invoker.add_command(UpdatePersonCommand(receiver, Person(None, "Paul", 34)))
-
-    with pytest.raises(ValueError, match="Person needs an Id to be updated"):
-        invoker.run_commands()
-
-
 def test_ids_stay_unique_after_update_and_delete(
     invoker: PersonInvoker, receiver: PersonReceiver
 ) -> None:

@@ -9,15 +9,13 @@ class PersonReceiver:
         self._persons: dict[int, Person] = {}
         self._last_id = 0
 
-    def create_person(self, name: str, age: int | None) -> Person:
+    def create_person(self, name: str, age: int) -> Person:
         self._last_id += 1
         person = Person(self._last_id, name, age)
         self._persons[self._last_id] = person
         return person
 
     def update_person(self, person: Person) -> None:
-        if person.id is None:
-            raise ValueError("Person needs an Id to be updated")
         self._require_existing(person.id)
         self._persons[person.id] = person
 
