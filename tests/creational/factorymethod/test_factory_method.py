@@ -3,19 +3,24 @@ from designpatterns.creational.factorymethod.square_creator import SquareCreator
 from designpatterns.geometry import Ellipse, Point, Rectangle
 
 
-def test_should_return_circle() -> None:
-    creator = CircleCreator()
-    product = creator.create_product(Point(1, 1))
-    shape = product.get_shape()
+def test_circle_creator_creates_a_circle() -> None:
+    shape = CircleCreator().create_product(Point(1, 1)).get_shape()
 
     assert isinstance(shape, Ellipse)
-    assert shape.width == 40
+    assert shape.width == 2 * CircleCreator.RADIUS
 
 
-def test_should_return_square() -> None:
-    creator = SquareCreator()
-    product = creator.create_product(Point(1, 1))
-    shape = product.get_shape()
+def test_square_creator_creates_a_square() -> None:
+    shape = SquareCreator().create_product(Point(1, 1)).get_shape()
 
     assert isinstance(shape, Rectangle)
-    assert shape.width == 50
+    assert shape.width == SquareCreator.SIDE
+
+
+def test_creator_logic_works_with_the_product_of_the_subclass() -> None:
+    circles = CircleCreator().draw_row(Point(0, 0), count=3, spacing=100)
+    squares = SquareCreator().draw_row(Point(0, 0), count=3, spacing=100)
+
+    assert all(isinstance(shape, Ellipse) for shape in circles)
+    assert all(isinstance(shape, Rectangle) for shape in squares)
+    assert [square.x for square in squares] == [0, 100, 200]

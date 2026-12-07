@@ -78,9 +78,11 @@ While the Singleton pattern can be useful in certain situations, it's also often
 
 :pencil2: The Factory Method is a creational pattern that defines a method for creating an object. Which type is instantiated is decided by the concrete class that implements this method.
 
-**Use when:** a class can't anticipate which concrete type it must create, and subclasses should decide.
+The point is the logic of the `Creator` itself: `draw_row` places several products in a row and works with whatever product the subclass creates. Without such logic, a creator is just a factory function in disguise.
 
-**Avoid when:** there is only one product type – a constructor or a factory function is enough.
+**Use when:** a class has logic of its own but can't anticipate which concrete type it must create, and subclasses should decide.
+
+**Avoid when:** there is only one product type, or the creator has no logic besides creating – a constructor or a factory function is enough.
 
 :bulb: [Factory Method Python source code](src/designpatterns/creational/factorymethod)
 
@@ -89,14 +91,8 @@ While the Singleton pattern can be useful in certain situations, it's also often
 #### Factory Method client code example
 
 ```python
-creator = CircleCreator()
-product = creator.create_product(Point(100, 100))
-shape = product.get_shape()
-```
-```python
-creator = SquareCreator()
-product = creator.create_product(Point(100, 100))
-shape = product.get_shape()
+circles = CircleCreator().draw_row(Point(0, 0), count=3, spacing=100)  # three Ellipses
+squares = SquareCreator().draw_row(Point(0, 0), count=3, spacing=100)  # three Rectangles
 ```
 
 ### Abstract Factory Pattern in Python
