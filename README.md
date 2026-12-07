@@ -800,4 +800,4 @@ Each pattern lives in its own package under `src/designpatterns/{creational|stru
 
 ## License
 
-This Python design patterns cheat sheet is licensed under the [GNU General Public License v3.0](LICENSE).
+This Python design patterns cheat sheet is licensed under the [GNU General Public License v3.0 or later](LICENSE).

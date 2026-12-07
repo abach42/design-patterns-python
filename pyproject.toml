@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,11 +8,11 @@ version = "1.0.0"
 description = "Python design patterns cheat sheet: all 23 Gang of Four (GoF) patterns with examples and pytest tests"
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "GNU General Public License v3.0" }
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
 authors = [{ name = "abach42" }]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
 ]
 
 [project.urls]
