@@ -1,13 +1,8 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
 
-
-@dataclass(frozen=True)
-class Member:
-    name: str
-    age: int
+from ..member import Member
 
 
 class AbstractHandler(ABC):

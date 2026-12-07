@@ -1,4 +1,4 @@
-from .chain import Member
+from ..member import Member
 from .handler import Handler
 
 

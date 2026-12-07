@@ -1,16 +1,7 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from .handler import Handler
-
-
-@dataclass(frozen=True)
-class Member:
-    name: str
-    age: int
+from ..member import Member
+from .handler import Handler
 
 
 class Chain:

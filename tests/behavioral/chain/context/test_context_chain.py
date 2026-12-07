@@ -1,6 +1,7 @@
-from designpatterns.behavioral.chain.context.abstract_handler import AbstractHandler, Member
+from designpatterns.behavioral.chain.context.abstract_handler import AbstractHandler
 from designpatterns.behavioral.chain.context.filter_handler import FilterHandler
 from designpatterns.behavioral.chain.context.sort_by_age_handler import SortByAgeHandler
+from designpatterns.behavioral.chain.member import Member
 
 
 def test_chain_filters_and_sorts_data() -> None:
