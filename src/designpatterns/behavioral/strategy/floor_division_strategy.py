@@ -1,7 +1,7 @@
 from .strategy import Strategy
 
 
-class DivisionStrategy(Strategy):
+class FloorDivisionStrategy(Strategy):
     def perform_operation(self, first_operand: int, second_operand: int) -> int:
-        # integer division; raises ZeroDivisionError for a zero divisor
+        # rounds towards negative infinity (-7 // 2 == -4); raises ZeroDivisionError for 0
         return first_operand // second_operand
