@@ -1,12 +1,12 @@
 import pytest
 
+from designpatterns.behavioral.observer.route_entity import RouteEntity
 from designpatterns.behavioral.observer.simple.calculate_duration_observer import (
     CalculateDurationObserver,
 )
 from designpatterns.behavioral.observer.simple.concrete_routing_subject import (
     ConcreteRoutingSubject,
 )
-from designpatterns.behavioral.observer.simple.route_entity import RouteEntity
 from designpatterns.behavioral.observer.simple.route_log_observer import RouteLogObserver
 from designpatterns.geometry import Point
 

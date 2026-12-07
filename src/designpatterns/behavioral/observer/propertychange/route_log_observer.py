@@ -1,5 +1,5 @@
+from ..route_entity import RouteEntity
 from .abstract_observer import AbstractObserver
-from .route_entity import RouteEntity
 
 
 class RouteLogObserver(AbstractObserver):

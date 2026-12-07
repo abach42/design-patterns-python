@@ -9,10 +9,10 @@ from designpatterns.behavioral.observer.propertychange.concrete_routing_subject 
 from designpatterns.behavioral.observer.propertychange.property_change_event import (
     PropertyChangeEvent,
 )
-from designpatterns.behavioral.observer.propertychange.route_entity import RouteEntity
 from designpatterns.behavioral.observer.propertychange.route_log_observer import (
     RouteLogObserver,
 )
+from designpatterns.behavioral.observer.route_entity import RouteEntity
 from designpatterns.geometry import Point
 
 ROUTE = RouteEntity("way home", Point(0, 0), Point(20, 20))
