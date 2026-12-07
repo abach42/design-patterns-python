@@ -1,16 +1,26 @@
 from designpatterns.structural.proxy.proxy import Proxy
+from designpatterns.structural.proxy.real_subject import RealSubject
 from designpatterns.structural.proxy.subject import Subject
 
 
-def test_proxy_creates_real_subject_lazily() -> None:
-    proxy = Proxy()
+class CountingFactory:
+    def __init__(self) -> None:
+        self.created = 0
 
-    assert not proxy.is_initialized
+    def __call__(self) -> Subject:
+        self.created += 1
+        return RealSubject()
 
-    result = proxy.get_data()
 
-    assert result == "real data"
-    assert proxy.is_initialized
+def test_proxy_creates_the_real_subject_on_first_access_only() -> None:
+    factory = CountingFactory()
+    proxy = Proxy(factory)
+    assert factory.created == 0
+
+    proxy.get_data()
+    proxy.get_data()
+
+    assert factory.created == 1
 
 
 def test_proxy_can_replace_the_real_subject() -> None:
