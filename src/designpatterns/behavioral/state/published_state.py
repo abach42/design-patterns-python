@@ -1,20 +1,13 @@
-from __future__ import annotations
-
-from typing import TYPE_CHECKING
-
 from .archive_state import ArchiveState
 from .state import InvalidTransitionError, State
 
-if TYPE_CHECKING:
-    from .document import Document
-
 
 class PublishedState(State):
-    def publish(self, context: Document) -> None:
+    def publish(self) -> State:
         raise InvalidTransitionError("The document is already published")
 
-    def archive(self, context: Document) -> None:
-        context.state = ArchiveState()
+    def archive(self) -> State:
+        return ArchiveState()
 
     @property
     def name(self) -> str:

@@ -4,14 +4,15 @@ from .state import State
 
 class Document:
     def __init__(self) -> None:
-        self.state: State = DraftState()
+        # private: only the transitions of the current state may change it
+        self._state: State = DraftState()
 
     def publish(self) -> None:
-        self.state.publish(self)
+        self._state = self._state.publish()
 
     def archive(self) -> None:
-        self.state.archive(self)
+        self._state = self._state.archive()
 
     @property
     def state_name(self) -> str:
-        return self.state.name
+        return self._state.name

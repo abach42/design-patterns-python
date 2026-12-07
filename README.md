@@ -697,7 +697,7 @@ The client code is the same as above – the interface of the subject did not ch
 
 :pencil2: The State pattern is a behavioral design pattern that allows an object to change its behavior when its internal state changes. The object will appear to change its class. Instead of using conditional logic scattered across the code, states encapsulate behavior and transitions explicitly.
 
-In practice, each State encapsulates rules of transitions, and the Context delegates behavior to its current state.
+In practice, each State encapsulates rules of transitions, and the Context delegates behavior to its current state. Here each transition returns the next state and the `Document` only stores it: the states don't need to know the document, and no client can set a state from outside.
 
 **Use when:** behavior depends on a state with clear transitions (workflows, documents, orders).
 

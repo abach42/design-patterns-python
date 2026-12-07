@@ -1,9 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Protocol
-
-if TYPE_CHECKING:
-    from .document import Document
+from typing import Protocol
 
 
 class InvalidTransitionError(RuntimeError):
@@ -11,9 +8,11 @@ class InvalidTransitionError(RuntimeError):
 
 
 class State(Protocol):
-    def publish(self, context: Document) -> None: ...
+    """Each transition returns the next state; the context only stores it."""
 
-    def archive(self, context: Document) -> None: ...
+    def publish(self) -> State: ...
+
+    def archive(self) -> State: ...
 
     @property
     def name(self) -> str: ...
