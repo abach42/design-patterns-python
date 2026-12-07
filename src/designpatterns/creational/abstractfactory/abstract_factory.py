@@ -1,12 +1,10 @@
-from abc import ABC, abstractmethod
+from typing import Protocol
 
 from .abstract_product_a import AbstractProductA
 from .abstract_product_b import AbstractProductB
 
 
-class AbstractFactory(ABC):
-    @abstractmethod
+class AbstractFactory(Protocol):
     def create_product_a(self) -> AbstractProductA: ...
 
-    @abstractmethod
     def create_product_b(self) -> AbstractProductB: ...
