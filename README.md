@@ -565,26 +565,45 @@ result = expr.interpret(context)  # False
 
 **Avoid when:** a standard Python collection or iterator already provides what you need.
 
-#### Variant 1: Using Python's built-in iterator
-
-:bulb: [Simple Iterator Python source code](src/designpatterns/behavioral/iterator/simple)
-
-:pill: [Simple Iterator pytest test](tests/behavioral/iterator/simple/test_simple_iterator.py)
-
-#### Variant 2: Custom iterator
-
-:bulb: [Custom Iterator Python source code](src/designpatterns/behavioral/iterator/customiterator)
-
-:pill: [Custom Iterator pytest test](tests/behavioral/iterator/customiterator/test_custom_iterator.py)
+In Python, the pattern is built into the language: the aggregate's `create_iterator()` is called `__iter__`, the iterator's `next()` is `__next__`, and the end of the traversal is signalled with `StopIteration`. An aggregate that implements `__iter__` works in every `for` loop.
 
 #### Iterator client code example
 
 ```python
 aggregate = ConcreteAggregate([1, 2])
 
-for item in aggregate.create_iterator():
+for item in aggregate:
     print(item)
 ```
+
+#### Variant 1: Using Python's built-in iterator
+
+The aggregate delegates to the iterator of its internal tuple.
+
+:bulb: [Simple Iterator Python source code](src/designpatterns/behavioral/iterator/simple)
+
+:pill: [Simple Iterator pytest test](tests/behavioral/iterator/simple/test_simple_iterator.py)
+
+#### Variant 2: Custom iterator class
+
+A `ConcreteIterator` keeps the traversal state itself – the classic GoF structure.
+
+:bulb: [Custom Iterator Python source code](src/designpatterns/behavioral/iterator/customiterator)
+
+:pill: [Custom Iterator pytest test](tests/behavioral/iterator/customiterator/test_custom_iterator.py)
+
+#### Variant 3: Generator
+
+A generator is the most Pythonic custom iterator: `yield` lets Python keep the traversal state. The example traverses a tree depth-first without exposing its structure.
+
+```python
+tree = Tree(1, Tree(2, Tree(3)), Tree(4))
+list(tree)  # [1, 2, 3, 4]
+```
+
+:bulb: [Generator Iterator Python source code](src/designpatterns/behavioral/iterator/generator)
+
+:pill: [Generator Iterator pytest test](tests/behavioral/iterator/generator/test_generator_iterator.py)
 
 ### Mediator Pattern in Python
 

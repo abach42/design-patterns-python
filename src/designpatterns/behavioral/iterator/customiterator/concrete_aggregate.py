@@ -1,10 +1,13 @@
-from .aggregate import Aggregate
+from collections.abc import Iterable
+
 from .concrete_iterator import ConcreteIterator
 
 
-class ConcreteAggregate[T](Aggregate[T]):
-    def __init__(self, items: list[T]) -> None:
-        self._items = items
+# Python's name for "create_iterator" is __iter__: it makes the aggregate work in a for loop
+class ConcreteAggregate[T](Iterable[T]):
+    def __init__(self, items: Iterable[T]) -> None:
+        # a copy: changes to the caller's list do not affect a running traversal
+        self._items = tuple(items)
 
-    def create_iterator(self) -> ConcreteIterator[T]:
+    def __iter__(self) -> ConcreteIterator[T]:
         return ConcreteIterator(self._items)

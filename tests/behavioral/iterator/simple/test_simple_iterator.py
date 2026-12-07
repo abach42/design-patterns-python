@@ -1,10 +1,7 @@
 from designpatterns.behavioral.iterator.simple.concrete_aggregate import ConcreteAggregate
 
 
-def test_iterator_pattern() -> None:
-    numbers = [1, 2, 3, 4, 5]
+def test_aggregate_delegates_to_the_built_in_iterator() -> None:
+    aggregate = ConcreteAggregate([1, 2, 3, 4, 5])
 
-    aggregate = ConcreteAggregate(numbers)
-    iterator = aggregate.create_iterator()
-
-    assert list(iterator) == [1, 2, 3, 4, 5]
+    assert list(aggregate) == [1, 2, 3, 4, 5]
