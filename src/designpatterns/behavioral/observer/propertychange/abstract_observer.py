@@ -7,7 +7,7 @@ from .property_change_event import PropertyChangeEvent, PropertyChangeListener
 from .subject import STATE_ENTITY
 
 if TYPE_CHECKING:
-    from ..route_entity import RouteEntity
+    from .route_entity import RouteEntity
 
 
 class AbstractObserver(PropertyChangeListener["RouteEntity"], ABC):

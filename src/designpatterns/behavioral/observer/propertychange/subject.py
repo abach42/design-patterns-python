@@ -3,8 +3,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Final, Protocol
 
 if TYPE_CHECKING:
-    from ..route_entity import RouteEntity
     from .property_change_event import PropertyChangeListener
+    from .route_entity import RouteEntity
 
 STATE_ENTITY: Final = "state_entity"
 

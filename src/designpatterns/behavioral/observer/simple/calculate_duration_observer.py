@@ -1,5 +1,5 @@
-from ..route_entity import RouteEntity
 from .observer import Observer
+from .route_entity import RouteEntity
 
 
 class CalculateDurationObserver(Observer):

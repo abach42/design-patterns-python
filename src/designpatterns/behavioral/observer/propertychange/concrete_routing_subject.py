@@ -1,5 +1,5 @@
-from ..route_entity import RouteEntity
 from .property_change_event import PropertyChangeEvent, PropertyChangeListener
+from .route_entity import RouteEntity
 from .subject import STATE_ENTITY, Subject
 
 

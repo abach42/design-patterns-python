@@ -3,8 +3,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Protocol
 
 if TYPE_CHECKING:
-    from ..route_entity import RouteEntity
     from .observer import Observer
+    from .route_entity import RouteEntity
 
 
 class Subject(Protocol):
