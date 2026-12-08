@@ -11,7 +11,7 @@ class Proxy(Subject):
         self._create_subject = create_subject
         self._real_subject: Subject | None = None
 
-    def get_data(self) -> str:
+    def fetch_data(self) -> str:
         if self._real_subject is None:
             self._real_subject = self._create_subject()
-        return self._real_subject.get_data()
+        return self._real_subject.fetch_data()

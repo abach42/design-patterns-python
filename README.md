@@ -263,7 +263,7 @@ folder1.add_component(file2)
 
 folder2.add_component(folder1)
 
-folder2.get_size()  # 320 - the same call works for a file and a folder
+folder2.size  # 320 - the same property works for a file and a folder
 print(folder2.show_details())
 # Folder: Folder2
 #   Folder: Folder1
@@ -388,7 +388,7 @@ result = unshared.operation("external context")
 ```python
 proxy = Proxy()  # the expensive RealSubject is not created yet
 
-result = proxy.get_data()  # creates the RealSubject on first access
+result = proxy.fetch_data()  # creates the RealSubject on first access
 ```
 
 ## Behavioral Design Patterns in Python
@@ -686,7 +686,7 @@ duration = CalculateDurationObserver()
 subject.attach_observer(log)
 subject.attach_observer(duration)
 
-subject.set_state_entity(RouteEntity("way home", Point(0, 0), Point(20, 20)))
+subject.state_entity = RouteEntity("way home", Point(0, 0), Point(20, 20))
 
 log.messages          # ("way home: 28.28 km",)
 duration.duration_h   # 5.66
@@ -753,7 +753,7 @@ The key idea behind the Strategy pattern is to encapsulate algorithms into separ
 ```python
 calculator = CalculatorContext(AdditionStrategy())
 calculator.calculate(2, 6)  # 8
-calculator.set_strategy(MultiplicationStrategy())
+calculator.strategy = MultiplicationStrategy()
 calculator.calculate(2, 6)  # 12
 ```
 

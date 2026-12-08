@@ -22,7 +22,7 @@ def test_create_command(invoker: CommandQueue, receiver: PersonReceiver) -> None
     invoker.add_command(CreatePersonCommand(receiver, "John", 62))
     invoker.run_commands()
 
-    assert receiver.get_persons() == [Person(1, "John", 62)]
+    assert receiver.persons == [Person(1, "John", 62)]
 
 
 def test_create_command_create_multiple_elements(
@@ -33,7 +33,7 @@ def test_create_command_create_multiple_elements(
     invoker.add_command(CreatePersonCommand(receiver, "James", 21))
     invoker.run_commands()
 
-    assert receiver.get_persons() == [
+    assert receiver.persons == [
         Person(1, "John", 62),
         Person(2, "Peter", 43),
         Person(3, "James", 21),
@@ -46,7 +46,7 @@ def test_update_element(invoker: CommandQueue, receiver: PersonReceiver) -> None
     invoker.add_command(UpdatePersonCommand(receiver, Person(1, "Paul", 34)))
     invoker.run_commands()
 
-    assert receiver.get_persons() == [Person(1, "Paul", 34), Person(2, "Peter", 43)]
+    assert receiver.persons == [Person(1, "Paul", 34), Person(2, "Peter", 43)]
 
 
 def test_update_of_unknown_id_fails(invoker: CommandQueue, receiver: PersonReceiver) -> None:
@@ -66,7 +66,7 @@ def test_ids_stay_unique_after_update_and_delete(
     invoker.add_command(CreatePersonCommand(receiver, "James", 21))
     invoker.run_commands()
 
-    assert receiver.get_persons() == [Person(1, "Paul", 34), Person(3, "James", 21)]
+    assert receiver.persons == [Person(1, "Paul", 34), Person(3, "James", 21)]
 
 
 def test_delete_element(invoker: CommandQueue, receiver: PersonReceiver) -> None:
@@ -74,7 +74,7 @@ def test_delete_element(invoker: CommandQueue, receiver: PersonReceiver) -> None
     invoker.add_command(DeletePersonCommand(receiver, 1))
     invoker.run_commands()
 
-    assert receiver.get_persons() == []
+    assert receiver.persons == []
 
 
 def test_delete_of_unknown_id_fails(invoker: CommandQueue, receiver: PersonReceiver) -> None:
@@ -89,4 +89,4 @@ def test_commands_run_only_once(invoker: CommandQueue, receiver: PersonReceiver)
     invoker.run_commands()
     invoker.run_commands()
 
-    assert receiver.get_persons() == [Person(1, "John", 62)]
+    assert receiver.persons == [Person(1, "John", 62)]

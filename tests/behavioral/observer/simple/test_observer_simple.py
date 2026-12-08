@@ -20,7 +20,7 @@ def test_attached_observers_react_to_a_new_route() -> None:
     subject.attach_observer(log)
     subject.attach_observer(duration)
 
-    subject.set_state_entity(ROUTE)
+    subject.state_entity = ROUTE
 
     assert log.messages == ("way home: 28.28 km",)
     assert duration.duration_h == pytest.approx(5.656854)
@@ -31,8 +31,8 @@ def test_every_change_is_notified() -> None:
     log = RouteLogObserver()
     subject.attach_observer(log)
 
-    subject.set_state_entity(ROUTE)
-    subject.set_state_entity(RouteEntity("to work", Point(0, 0), Point(3, 4)))
+    subject.state_entity = ROUTE
+    subject.state_entity = RouteEntity("to work", Point(0, 0), Point(3, 4))
 
     assert log.messages == ("way home: 28.28 km", "to work: 5.00 km")
 
@@ -43,6 +43,6 @@ def test_detached_observer_is_not_notified() -> None:
     subject.attach_observer(duration)
     subject.detach_observer(duration)
 
-    subject.set_state_entity(ROUTE)
+    subject.state_entity = ROUTE
 
     assert duration.duration_h is None

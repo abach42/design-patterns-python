@@ -9,6 +9,6 @@ class FilterHandler(AbstractHandler):
 
     def handle(self) -> None:
         # the members are the shared context: filter in place, so the next handler sees it
-        self.members[:] = [member for member in self.members if member.age >= self.min_age]
+        self._members[:] = [member for member in self._members if member.age >= self.min_age]
 
         self.handle_next()

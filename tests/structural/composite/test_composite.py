@@ -29,13 +29,13 @@ def test_composite_shows_tree(folder2: Folder) -> None:
 
 
 def test_composite_sums_sizes_recursively(folder2: Folder) -> None:
-    assert folder2.get_size() == 370
+    assert folder2.size == 370
 
 
 def test_leaf_and_composite_are_treated_uniformly(folder2: Folder) -> None:
     file = File("file4.txt", 30)
     folder2.add_component(file)
-    assert folder2.get_size() == 400
+    assert folder2.size == 400
 
     folder2.remove_component(file)
-    assert folder2.get_size() == 370
+    assert folder2.size == 370

@@ -15,6 +15,6 @@ class Creator(ABC):
     # works with every product a subclass creates, without knowing its concrete type
     def draw_row(self, start: Point, count: int, spacing: float) -> list[Shape2D]:
         return [
-            self.create_product(Point(start.x + index * spacing, start.y)).get_shape()
+            self.create_product(Point(start.x + index * spacing, start.y)).shape
             for index in range(count)
         ]

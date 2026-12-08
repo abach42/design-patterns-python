@@ -8,15 +8,17 @@ class ConcreteRoutingSubject(Subject):
         self._entity: RouteEntity | None = None
         self._listeners: list[PropertyChangeListener[RouteEntity]] = []
 
-    def set_state_entity(self, entity: RouteEntity) -> None:
+    @property
+    def state_entity(self) -> RouteEntity | None:
+        return self._entity
+
+    @state_entity.setter
+    def state_entity(self, entity: RouteEntity) -> None:
         old_value, self._entity = self._entity, entity
 
         event = PropertyChangeEvent(self, STATE_ENTITY, old_value, entity)
         for listener in self._listeners:
             listener.property_change(event)
-
-    def get_state_entity(self) -> RouteEntity | None:
-        return self._entity
 
     def attach_observer(self, listener: PropertyChangeListener[RouteEntity]) -> None:
         self._listeners.append(listener)

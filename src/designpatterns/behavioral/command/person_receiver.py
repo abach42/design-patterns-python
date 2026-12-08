@@ -23,7 +23,8 @@ class PersonReceiver:
         self._require_existing(person_id)
         del self._persons[person_id]
 
-    def get_persons(self) -> list[Person]:
+    @property
+    def persons(self) -> list[Person]:
         return list(self._persons.values())
 
     def _require_existing(self, person_id: int) -> None:

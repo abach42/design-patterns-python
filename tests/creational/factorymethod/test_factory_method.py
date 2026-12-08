@@ -4,14 +4,14 @@ from designpatterns.geometry import Ellipse, Point, Rectangle
 
 
 def test_circle_creator_creates_a_circle() -> None:
-    shape = CircleCreator().create_product(Point(1, 1)).get_shape()
+    shape = CircleCreator().create_product(Point(1, 1)).shape
 
     assert isinstance(shape, Ellipse)
     assert shape.width == 2 * CircleCreator.RADIUS
 
 
 def test_square_creator_creates_a_square() -> None:
-    shape = SquareCreator().create_product(Point(1, 1)).get_shape()
+    shape = SquareCreator().create_product(Point(1, 1)).shape
 
     assert isinstance(shape, Rectangle)
     assert shape.width == SquareCreator.SIDE

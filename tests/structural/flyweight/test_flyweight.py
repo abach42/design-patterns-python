@@ -18,7 +18,7 @@ def test_shared_flyweights() -> None:
     assert shared_a2.operation("second") == "Intrinsic: A, Extrinsic: second"
     assert shared_b.operation("context") == "Intrinsic: B, Extrinsic: context"
 
-    assert factory.pool_size() == 2
+    assert factory.pool_size == 2
 
 
 def test_unshared_flyweight() -> None:

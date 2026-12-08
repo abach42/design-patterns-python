@@ -14,7 +14,11 @@ class NotJoinedError(RuntimeError):
 class Colleague(ABC):
     def __init__(self) -> None:
         self._mediator: Mediator | None = None
-        self.last_received_message: str | None = None
+        self._last_received_message: str | None = None
+
+    @property
+    def last_received_message(self) -> str | None:
+        return self._last_received_message
 
     # called by Mediator.add_colleague, so both sides are connected in one step
     def join(self, mediator: Mediator) -> None:

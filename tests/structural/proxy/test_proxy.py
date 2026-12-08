@@ -17,8 +17,8 @@ def test_proxy_creates_the_real_subject_on_first_access_only() -> None:
     proxy = Proxy(factory)
     assert factory.created == 0
 
-    proxy.get_data()
-    proxy.get_data()
+    proxy.fetch_data()
+    proxy.fetch_data()
 
     assert factory.created == 1
 
@@ -26,4 +26,4 @@ def test_proxy_creates_the_real_subject_on_first_access_only() -> None:
 def test_proxy_can_replace_the_real_subject() -> None:
     subject: Subject = Proxy()
 
-    assert subject.get_data() == "real data"
+    assert subject.fetch_data() == "real data"

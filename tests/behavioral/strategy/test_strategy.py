@@ -30,7 +30,7 @@ def test_strategy_can_be_exchanged_at_runtime() -> None:
     calculator = CalculatorContext(AdditionStrategy())
     assert calculator.calculate(2, 6) == 8
 
-    calculator.set_strategy(MultiplicationStrategy())
+    calculator.strategy = MultiplicationStrategy()
     assert calculator.calculate(2, 6) == 12
 
 

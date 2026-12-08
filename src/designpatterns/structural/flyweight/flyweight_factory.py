@@ -11,5 +11,6 @@ class FlyweightFactory:
             self._pool[key] = ConcreteFlyweight(key)
         return self._pool[key]
 
+    @property
     def pool_size(self) -> int:
         return len(self._pool)

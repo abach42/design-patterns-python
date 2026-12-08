@@ -10,7 +10,7 @@ class AbstractHandler(ABC):
 
     def __init__(self, members: list[Member]) -> None:
         self._next: AbstractHandler | None = None
-        self.members = members
+        self._members = members
 
     def set_next(self, next_handler: AbstractHandler) -> None:
         self._next = next_handler

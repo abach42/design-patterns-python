@@ -4,4 +4,5 @@ from designpatterns.geometry import Shape2D
 
 
 class Product(Protocol):
-    def get_shape(self) -> Shape2D: ...
+    @property
+    def shape(self) -> Shape2D: ...
