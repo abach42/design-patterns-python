@@ -1,4 +1,4 @@
-"""Small immutable geometry value objects shared by several examples."""
+"""Small immutable geometry value objects used by this pattern."""
 
 from dataclasses import dataclass
 

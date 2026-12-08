@@ -1,5 +1,4 @@
-from designpatterns.geometry import Ellipse, Point
-
+from .geometry import Ellipse, Point
 from .product import Product
 
 

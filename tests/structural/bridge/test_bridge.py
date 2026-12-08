@@ -1,7 +1,13 @@
 import pytest
 
-from designpatterns.geometry import Circle3D, Ellipse, Point, Rectangle, Rectangle3D
 from designpatterns.structural.bridge.circle_shape import CircleShape
+from designpatterns.structural.bridge.geometry import (
+    Circle3D,
+    Ellipse,
+    Point,
+    Rectangle,
+    Rectangle3D,
+)
 from designpatterns.structural.bridge.rectangle_shape import RectangleShape
 from designpatterns.structural.bridge.renderer_2d import Renderer2D
 from designpatterns.structural.bridge.renderer_3d import Renderer3D

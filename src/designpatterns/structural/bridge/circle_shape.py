@@ -1,5 +1,4 @@
-from designpatterns.geometry import Point
-
+from .geometry import Point
 from .renderer import Renderer
 from .shape import Shape
 

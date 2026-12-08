@@ -1,6 +1,6 @@
 from typing import Protocol
 
-from designpatterns.geometry import Point
+from .geometry import Point
 
 
 class Renderer[R](Protocol):

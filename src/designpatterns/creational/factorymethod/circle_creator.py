@@ -1,7 +1,6 @@
-from designpatterns.geometry import Point
-
 from .circle_product import CircleProduct
 from .creator import Creator
+from .geometry import Point
 from .product import Product
 
 

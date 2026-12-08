@@ -6,9 +6,9 @@ from designpatterns.behavioral.observer.simple.calculate_duration_observer impor
 from designpatterns.behavioral.observer.simple.concrete_routing_subject import (
     ConcreteRoutingSubject,
 )
+from designpatterns.behavioral.observer.simple.geometry import Point
 from designpatterns.behavioral.observer.simple.route_entity import RouteEntity
 from designpatterns.behavioral.observer.simple.route_log_observer import RouteLogObserver
-from designpatterns.geometry import Point
 
 ROUTE = RouteEntity("way home", Point(0, 0), Point(20, 20))
 

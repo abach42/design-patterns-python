@@ -1,5 +1,4 @@
-from designpatterns.geometry import Point, Rectangle
-
+from .geometry import Point, Rectangle
 from .product import Product
 
 

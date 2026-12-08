@@ -1,7 +1,7 @@
 import math
 from dataclasses import dataclass
 
-from designpatterns.geometry import Point
+from .geometry import Point
 
 
 @dataclass(frozen=True)

@@ -1,7 +1,6 @@
 from abc import ABC, abstractmethod
 
-from designpatterns.geometry import Point, Shape2D
-
+from .geometry import Point, Shape2D
 from .product import Product
 
 

@@ -1,6 +1,6 @@
 from designpatterns.creational.factorymethod.circle_creator import CircleCreator
+from designpatterns.creational.factorymethod.geometry import Ellipse, Point, Rectangle
 from designpatterns.creational.factorymethod.square_creator import SquareCreator
-from designpatterns.geometry import Ellipse, Point, Rectangle
 
 
 def test_circle_creator_creates_a_circle() -> None:

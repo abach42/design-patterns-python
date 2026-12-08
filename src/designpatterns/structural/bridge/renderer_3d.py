@@ -1,5 +1,4 @@
-from designpatterns.geometry import Circle3D, Point, Point3D, Rectangle3D, Shape3D
-
+from .geometry import Circle3D, Point, Point3D, Rectangle3D, Shape3D
 from .renderer import Renderer
 
 

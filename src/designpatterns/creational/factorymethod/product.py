@@ -1,6 +1,6 @@
 from typing import Protocol
 
-from designpatterns.geometry import Shape2D
+from .geometry import Shape2D
 
 
 class Product(Protocol):

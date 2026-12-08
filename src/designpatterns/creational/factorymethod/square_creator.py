@@ -1,6 +1,5 @@
-from designpatterns.geometry import Point
-
 from .creator import Creator
+from .geometry import Point
 from .product import Product
 from .square_product import SquareProduct
 

@@ -1,5 +1,4 @@
-from designpatterns.geometry import Ellipse, Point, Rectangle, Shape2D
-
+from .geometry import Ellipse, Point, Rectangle, Shape2D
 from .renderer import Renderer
 
 
