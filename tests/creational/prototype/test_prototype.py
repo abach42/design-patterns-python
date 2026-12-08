@@ -2,7 +2,7 @@ from designpatterns.creational.prototype.circle_prototype import CirclePrototype
 from designpatterns.creational.prototype.square_prototype import SquarePrototype
 
 
-def test_circle_should_be_not_same_but_equal() -> None:
+def test_circle_clone_is_equal_but_not_the_same() -> None:
     circle_prototype = CirclePrototype(x=1, y=1, color="blue", radius=10)
 
     circle = circle_prototype.clone()
@@ -11,7 +11,7 @@ def test_circle_should_be_not_same_but_equal() -> None:
     assert circle == circle_prototype
 
 
-def test_square_should_be_not_same_but_equal() -> None:
+def test_square_clone_is_equal_but_not_the_same() -> None:
     square_prototype = SquarePrototype(x=1, y=1, color="yellow", side=10)
 
     square = square_prototype.clone()

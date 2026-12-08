@@ -781,7 +781,7 @@ user_processor.saved_data       # (UserData("Alice"), UserData("John")) - overri
 
 product_processor = ProductProcessor()
 product_processor.process_data()
-product_processor.saved_data    # (ProductData("Laptop", 999.0), ProductData("Phone", 599.0)) - keeps the default hook
+product_processor.saved_data    # (ProductData("Laptop", Decimal("999.00")), ProductData("Phone", Decimal("599.00"))) - keeps the default hook
 ```
 
 ### Visitor Pattern in Python

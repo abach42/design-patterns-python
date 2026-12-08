@@ -8,5 +8,5 @@ class Board(Approver):
         return "Board"
 
     def can_approve(self, purchase: Purchase) -> bool:
-        # the last handler of the chain: it has no limit
+        # the last handler of the chain: no upper limit, it approves every positive amount
         return purchase.amount > 0

@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from .data_processor import DataProcessor
 from .product_data import ProductData
 
@@ -6,4 +8,4 @@ from .product_data import ProductData
 class ProductProcessor(DataProcessor[ProductData]):
     def fetch_data(self) -> list[ProductData]:
         # simulates reading products from a database
-        return [ProductData("Laptop", 999.0), ProductData("Phone", 599.0)]
+        return [ProductData("Laptop", Decimal("999.00")), ProductData("Phone", Decimal("599.00"))]
