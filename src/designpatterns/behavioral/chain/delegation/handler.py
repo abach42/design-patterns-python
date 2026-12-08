@@ -1,6 +1,6 @@
 from typing import Protocol
 
-from ..member import Member
+from .member import Member
 
 
 class Handler(Protocol):

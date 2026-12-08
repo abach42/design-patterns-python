@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
-from ..member import Member
+from .member import Member
 
 
 class AbstractHandler(ABC):

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from ..member import Member
 from .handler import Handler
+from .member import Member
 
 
 class Chain:

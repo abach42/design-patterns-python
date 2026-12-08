@@ -1,5 +1,5 @@
-from ..member import Member
 from .abstract_handler import AbstractHandler
+from .member import Member
 
 
 class FilterHandler(AbstractHandler):

@@ -1,5 +1,5 @@
-from ..member import Member
 from .handler import Handler
+from .member import Member
 
 
 class SortByAgeHandler(Handler):

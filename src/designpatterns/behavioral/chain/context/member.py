@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
 
-# the data that the pipeline variants process
+# the data that the handlers process
 @dataclass(frozen=True)
 class Member:
     name: str
