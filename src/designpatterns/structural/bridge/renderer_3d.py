@@ -3,8 +3,9 @@ from designpatterns.geometry import Circle3D, Point, Point3D, Rectangle3D, Shape
 from .renderer import Renderer
 
 
-# "Concrete Implementor"
 class Renderer3D(Renderer[Shape3D]):
+    """Concrete Implementor: renders 3D shapes."""
+
     def render_circle(self, radius: float, center: Point) -> Circle3D:
         # assume z = 0 for simplicity
         return Circle3D(Point3D(center.x, center.y, 0), radius)

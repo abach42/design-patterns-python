@@ -4,9 +4,10 @@ from .context import Context
 from .expression import Expression
 
 
-# NonTerminalExpression
 @dataclass(frozen=True)
 class OrExpression(Expression):
+    """NonTerminalExpression: true if at least one sub-expression is true."""
+
     first: Expression
     second: Expression
 

@@ -4,8 +4,9 @@ from .renderer import Renderer
 from .shape import Shape
 
 
-# "Refined Abstraction"
 class RectangleShape[R](Shape[R]):
+    """Refined Abstraction: a rectangle, drawn by whatever renderer it gets."""
+
     def __init__(self, renderer: Renderer[R], width: float, height: float, top_left: Point) -> None:
         super().__init__(renderer)
         self.width = width

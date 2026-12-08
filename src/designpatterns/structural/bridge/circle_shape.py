@@ -4,8 +4,9 @@ from .renderer import Renderer
 from .shape import Shape
 
 
-# "Refined Abstraction"
 class CircleShape[R](Shape[R]):
+    """Refined Abstraction: a circle, drawn by whatever renderer it gets."""
+
     def __init__(self, renderer: Renderer[R], radius: float, center: Point) -> None:
         super().__init__(renderer)
         self.radius = radius

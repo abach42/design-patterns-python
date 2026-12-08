@@ -4,9 +4,10 @@ from .context import Context
 from .expression import Expression
 
 
-# NonTerminalExpression
 @dataclass(frozen=True)
 class NotExpression(Expression):
+    """NonTerminalExpression: negates its sub-expression."""
+
     expression: Expression
 
     def interpret(self, context: Context) -> bool:
